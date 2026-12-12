@@ -36,7 +36,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <GitHubIcon /> <span className="hidden sm:inline">Source</span>
           </a>
         </nav>
-        <div className="flex gap-1 overflow-x-auto border-t border-rule/50 px-3 py-1.5 md:hidden">
+        <div className="flex gap-1 overflow-x-auto border-t border-rule/50 px-3 py-1.5 [scrollbar-width:none] md:hidden">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className={`shrink-0 rounded-md px-3 py-1 text-[13.5px] ${active(n.to) ? "bg-deck-2 text-paper" : "text-mist"}`}>{n.label}</Link>
           ))}
