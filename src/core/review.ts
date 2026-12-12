@@ -51,6 +51,8 @@ export interface ReviewResult {
   trace: TraceStep[];
   configError?: string;
   sandbox: string;
+  /** False when the model failed before submitting: the result must not be read as "no issues". */
+  complete: boolean;
 }
 
 const PlanSchema = z.object({
@@ -184,5 +186,6 @@ export async function reviewPullRequest(req: ReviewRequest): Promise<ReviewResul
     trace: tracer.steps,
     configError: "error" in loaded ? loaded.error : undefined,
     sandbox: req.sandbox.kind,
+    complete: mode === "baseline" || stopReason === "submitted" || stopReason === "budget" || raw.length > 0,
   };
 }

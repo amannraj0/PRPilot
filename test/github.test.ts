@@ -70,3 +70,13 @@ describe("formatting", () => {
     expect(s).toContain("`head`: ❌ fail (3 ran)");
   });
 });
+
+describe("incomplete reviews", () => {
+  it("never reports 'no issues' when the model failed", () => {
+    const r = { summary: "Review stopped early (error: gemini 429: quota per day)", findings: [], tests: [], usage: { steps: 3, toolCalls: 3, inputTokens: 1, outputTokens: 1, costUsd: 0 }, durationMs: 1, model: "m", complete: false } as any;
+    const s = summaryBody(r, []);
+    expect(s).not.toContain("No issues found");
+    expect(s).toContain("did not finish");
+    expect(s).toContain("rate limit or quota");
+  });
+});

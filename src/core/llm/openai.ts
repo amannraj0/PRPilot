@@ -95,7 +95,9 @@ export class OpenAICompatLLM implements LLM {
           body.tool_choice = "auto";
           throw new LLMError(`tool_choice unsupported, retrying with auto`, 400, true);
         }
-        throw new LLMError(`${this.provider} ${res.status}: ${text.slice(0, 500)}`, res.status, res.status === 429 || res.status >= 500);
+        // A per-day quota will not recover within our retry window: fail fast.
+        const daily = res.status === 429 && /per ?day|PerDay|daily/i.test(text);
+        throw new LLMError(`${this.provider} ${res.status}: ${text.slice(0, 500)}`, res.status, !daily && (res.status === 429 || res.status >= 500));
       }
       let json: any;
       try { json = JSON.parse(text); } catch { throw new LLMError(`${this.provider}: non-JSON response: ${text.slice(0, 200)}`, res.status, true); }

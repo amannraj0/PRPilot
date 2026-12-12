@@ -99,7 +99,7 @@ export async function processReview(job: ReviewJob): Promise<{ reviewId?: number
     const url = await postReview(client, job, r, dash);
     if (reviewId && url) await setReviewUrl(reviewId, url);
     if (checkId) {
-      const title = r.findings.length ? `${r.findings.length} finding${r.findings.length === 1 ? "" : "s"}` : "No issues found";
+      const title = r.complete === false ? "Review did not finish" : r.findings.length ? `${r.findings.length} finding${r.findings.length === 1 ? "" : "s"}` : "No issues found";
       await client.completeCheck(job.owner, job.repo, checkId, checkConclusion(r), title, summaryBody(r, r.findings, dash), dash).catch((e) => log("check update failed:", e.message));
     }
     return { reviewId, findings: r.findings.length };

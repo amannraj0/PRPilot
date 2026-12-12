@@ -36,6 +36,13 @@ export function inlineComments(findings: RankedFinding[]): { inline: ReviewComme
   return { inline, outside };
 }
 
+function shortReason(summary: string): string {
+  if (/429|quota|rate.?limit/i.test(summary)) return "the model provider's rate limit or quota was reached";
+  if (/401|403|api key|unauthor/i.test(summary)) return "the model API key was rejected";
+  if (/timeout|timed out|ETIMEDOUT/i.test(summary)) return "the model API timed out";
+  return "the model call failed";
+}
+
 export function summaryBody(r: ReviewResult, outside: RankedFinding[], dashboardUrl?: string): string {
   const counts = r.findings.reduce<Record<string, number>>((a, f) => ((a[f.severity] = (a[f.severity] ?? 0) + 1), a), {});
   const sev = ["critical", "high", "medium", "low", "nit"].filter((s) => counts[s]).map((s) => `${ICON[s]} ${counts[s]} ${s}`).join(" · ");
@@ -45,9 +52,9 @@ export function summaryBody(r: ReviewResult, outside: RankedFinding[], dashboard
   const lines = [
     `### PR Pilot review`,
     "",
-    r.summary,
+    r.complete === false ? "PR Pilot could not complete this review." : r.summary,
     "",
-    r.findings.length ? `**Findings:** ${sev}` : "**No issues found.** ✅",
+    r.findings.length ? `**Findings:** ${sev}` : r.complete === false ? `⚠️ **This review did not finish** (${shortReason(r.summary)}), so a lack of comments does not mean the change is correct. Comment \`@prpilot review\` to try again.` : "**No issues found.** ✅",
   ];
   if (outside.length) {
     lines.push("", "**Outside the diff:**");
@@ -61,6 +68,7 @@ export function summaryBody(r: ReviewResult, outside: RankedFinding[], dashboard
 }
 
 export function checkConclusion(r: ReviewResult): "success" | "neutral" {
+  if (r.complete === false) return "neutral";
   return r.findings.some((f) => f.severity === "critical" || f.severity === "high") ? "neutral" : "success";
 }
 
