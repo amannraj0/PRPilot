@@ -1,0 +1,24 @@
+name: capability-check
+on: push
+permissions:
+  contents: read
+  models: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: GitHub Models tool calling
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for m in openai/gpt-4.1-mini openai/gpt-4.1 openai/gpt-4o-mini; do
+            echo "=== $m"
+            curl -s -D /tmp/h https://models.github.ai/inference/chat/completions \
+              -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
+              -d '{"model":"'"$m"'","messages":[{"role":"user","content":"Use the add tool to add 2 and 3."}],"tools":[{"type":"function","function":{"name":"add","description":"Add two numbers","parameters":{"type":"object","properties":{"a":{"type":"number"},"b":{"type":"number"}},"required":["a","b"]}}}]}' | head -c 700; echo
+            grep -i "ratelimit\|^HTTP" /tmp/h
+          done
+      - name: Sandboxed container
+        run: |
+          docker run --rm --network none --cpus 1 --memory 512m --pids-limit 128 python:3.12-slim python -c "import socket;print('sandbox ok');socket.create_connection(('1.1.1.1',53),2)" || echo "network blocked as expected"
+          docker run --rm --network none node:22-slim node -e "console.log('node', process.version)"
