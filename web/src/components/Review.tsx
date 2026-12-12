@@ -7,6 +7,12 @@ import { Logo, Severity } from "./ui";
 
 /* ---------------- review comment, styled like a GitHub PR comment ---------------- */
 
+/** Render `inline code` the way GitHub would. */
+export function Md({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return <>{parts.map((p, i) => (p.startsWith("`") && p.endsWith("`") && p.length > 2 ? <code key={i} className="rounded bg-ink/70 px-1 py-px font-mono text-[0.88em] text-paper">{p.slice(1, -1)}</code> : p))}</>;
+}
+
 export function CommentCard({ f, compact = false }: { f: Finding; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
@@ -19,8 +25,8 @@ export function CommentCard({ f, compact = false }: { f: Finding; compact?: bool
         <span className="ml-auto"><Severity s={f.severity} /></span>
       </div>
       <div className="px-3.5 py-3">
-        <p className="text-[14.5px] font-semibold leading-snug">{f.title}</p>
-        <p className={`mt-1.5 text-[13.5px] leading-relaxed text-mist ${compact ? "line-clamp-3" : ""}`}>{f.body}</p>
+        <p className="text-[14.5px] font-semibold leading-snug"><Md text={f.title} /></p>
+        <p className={`mt-1.5 text-[13.5px] leading-relaxed text-mist ${compact ? "line-clamp-3" : ""}`}><Md text={f.body} /></p>
         {f.suggestion && !compact && (
           <div className="mt-3 overflow-hidden rounded-md border border-rule">
             <div className="border-b border-rule bg-deck-2 px-2.5 py-1 text-[11.5px] text-mist">Suggested change</div>
@@ -127,13 +133,13 @@ function Gauge({ label, value, max, fmt }: { label: string; value: number; max?:
 export function Instruments({ usage, durationMs }: { usage: Usage; durationMs?: number }) {
   const l = usage.limits;
   return (
-    <div className="grid grid-cols-3 gap-y-4 rounded-xl border border-rule bg-deck/60 px-2 py-4 sm:grid-cols-5">
+    <div className="grid grid-cols-3 gap-y-5 rounded-xl border border-rule bg-deck/60 px-2 py-4">
       <Gauge label="model steps" value={usage.steps} max={l?.maxSteps} fmt={(n) => String(n)} />
       <Gauge label="tool calls" value={usage.toolCalls} max={l?.maxToolCalls} fmt={(n) => String(n)} />
       <Gauge label="input tokens" value={usage.inputTokens} max={l?.maxInputTokens} fmt={(n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n))} />
       <Gauge label="cost" value={usage.costUsd} max={l?.maxCostUsd} fmt={(n) => usd(n)} />
       <Gauge label="test runs" value={usage.testRuns} max={l?.maxTestRuns} fmt={(n) => String(n)} />
-      {durationMs !== undefined && <div className="col-span-3 text-center text-[12px] text-faint sm:col-span-5">wall time {secs(durationMs)}</div>}
+      {durationMs !== undefined && <div className="col-span-3 text-center text-[12px] text-faint">wall time {secs(durationMs)}</div>}
     </div>
   );
 }

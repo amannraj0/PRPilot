@@ -29,7 +29,7 @@ export function Home() {
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-center lg:pt-20">
           <div>
-            <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="display text-[44px] sm:text-[56px]">
+            <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="display text-[38px] sm:text-[56px]">
               Code review that reads the code, runs the tests and shows its work.
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="mt-6 max-w-xl text-[17.5px] leading-relaxed text-mist">
@@ -45,7 +45,7 @@ export function Home() {
               </p>
             )}
           </div>
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15, ease: [0.2, 0.7, 0.2, 1] }}>
+          <motion.div className="min-w-0" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15, ease: [0.2, 0.7, 0.2, 1] }}>
             {hero ? <ReviewReplay review={hero} /> : <div className="flex h-[440px] items-center justify-center rounded-2xl border border-rule bg-deck/60"><Spinner /></div>}
           </motion.div>
         </div>

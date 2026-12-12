@@ -59,8 +59,8 @@ export function CaseMatrix({ runs, cases, onPick }: { runs: EvalRun[]; cases: Ca
       <table className="w-full border-separate border-spacing-[3px] text-[12px]">
         <thead>
           <tr>
-            <th className="w-44 text-left font-medium text-mist">Reviewer</th>
-            {cases.map((c) => <th key={c.id} className="w-7 font-mono text-[10px] font-normal text-faint [writing-mode:vertical-rl] rotate-180">{c.id}</th>)}
+            <th className="w-32 text-left font-medium text-mist">Reviewer</th>
+            {cases.map((c) => <th key={c.id} className="w-6 font-mono text-[10px] font-normal text-faint [writing-mode:vertical-rl] rotate-180">{c.id}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -75,7 +75,7 @@ export function CaseMatrix({ runs, cases, onPick }: { runs: EvalRun[]; cases: Ca
                 const key = `${r.mode}:${c.id}`;
                 return (
                   <td key={c.id} className="p-0">
-                    <button type="button" onClick={() => onPick?.(c.id)} onMouseEnter={() => setHover(key)} onMouseLeave={() => setHover(null)} aria-label={`${c.id} ${r.mode}: ${c.kind === "clean" ? (ok ? "no false alarm" : "false alarm") : ok ? "caught" : "missed"}`} className="relative block h-7 w-7 rounded-[4px]" style={{ background: bg, outline: hover === key ? "2px solid var(--color-paper)" : undefined }}>
+                    <button type="button" onClick={() => onPick?.(c.id)} onMouseEnter={() => setHover(key)} onMouseLeave={() => setHover(null)} aria-label={`${c.id} ${r.mode}: ${c.kind === "clean" ? (ok ? "no false alarm" : "false alarm") : ok ? "caught" : "missed"}`} className="relative block h-6 w-6 rounded-[4px]" style={{ background: bg, outline: hover === key ? "2px solid var(--color-paper)" : undefined }}>
                       {fp && <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-ink" />}
                     </button>
                   </td>

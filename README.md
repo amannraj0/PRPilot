@@ -6,7 +6,7 @@
 
 **An AI code reviewer for GitHub that reads the change, explores the repo, runs the tests in a locked-down sandbox, and comments on the exact lines that are wrong.**
 
-[Website](https://prpilot.vercel.app) · [Benchmark](eval/results/REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Run it yourself](#run-it-yourself)
+[Website](https://pr-pilot-omega.vercel.app) · [Benchmark](eval/results/REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Run it yourself](#run-it-yourself)
 
 ![CI](https://github.com/amannraj0/PRPilot/actions/workflows/ci.yml/badge.svg)
 ![CodeQL](https://github.com/amannraj0/PRPilot/actions/workflows/codeql.yml/badge.svg)
@@ -49,7 +49,7 @@ src/tasks.ts  line 41
       const priority = input.priority ?? 3;
 ```
 
-The review also includes a summary with test results, the number of steps and the cost, plus a GitHub check run. The [website](https://prpilot.vercel.app/reviews) shows each review with its full trace.
+The review also includes a summary with test results, the number of steps and the cost, plus a GitHub check run. The [website](https://pr-pilot-omega.vercel.app/reviews) shows each review with its full trace.
 
 ---
 

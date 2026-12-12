@@ -16,8 +16,7 @@ await build({
   format: "esm",
   target: "node22",
   outfile: `${fn}/index.mjs`,
-  // Redis and the MCP SDK are not used by the web function.
-  external: ["ioredis", "pg-native"],
+  external: ["pg-native"], // optional native addon that pg only tries to load on request
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" },
   logLevel: "warning",
 });
@@ -42,3 +41,14 @@ writeFileSync(`${out}/config.json`, JSON.stringify({
   ],
 }, null, 2));
 console.log("Vercel output ready in .vercel/output");
+
+// Smoke test: the function must load with no node_modules next to it (as on Vercel).
+{
+  const { mkdtempSync, cpSync: cp } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const dir = mkdtempSync(`${tmpdir()}/prpilot-fn-`);
+  cp(fn, dir, { recursive: true });
+  const mod = await import(`${dir}/index.mjs`);
+  if (typeof mod.default !== "function") throw new Error("function has no default export");
+  console.log("function loads standalone");
+}

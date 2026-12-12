@@ -1,7 +1,7 @@
 import { useReview } from "../lib/api";
 import { Link } from "../lib/router";
 import { ago, MODE_LABEL, secs, usd } from "../lib/format";
-import { CommentCard, DiffView, Instruments, TraceTimeline } from "../components/Review";
+import { CommentCard, DiffView, Instruments, Md, TraceTimeline } from "../components/Review";
 import { Chip, Spinner } from "../components/ui";
 
 export function ReviewDetail({ id }: { id: string }) {
@@ -27,7 +27,7 @@ export function ReviewDetail({ id }: { id: string }) {
         <div className="min-w-0 space-y-8">
           <section>
             <h2 className="text-[13px] font-medium text-mist">Summary</h2>
-            <p className="mt-2 text-[16px] leading-relaxed">{r.summary || "—"}</p>
+            <p className="mt-2 text-[16px] leading-relaxed"><Md text={r.summary || "—"} /></p>
             {r.error && <pre className="code mt-3 whitespace-pre-wrap rounded-md border border-del/40 bg-del/10 p-3 text-del">{r.error}</pre>}
           </section>
           {r.groundTruth && (
@@ -74,8 +74,8 @@ export function ReviewDetail({ id }: { id: string }) {
           </section>
           <section className="text-[13.5px] text-mist">
             <h2 className="mb-2 text-[13px] font-medium">Numbers</h2>
-            <p>{r.diff?.files ?? "?"} files changed (+{r.diff?.additions ?? 0} −{r.diff?.deletions ?? 0})</p>
-            <p>{r.findings.length} comments posted, {r.dropped} dropped by ranking</p>
+            <p>{r.diff?.files ?? "?"} file{r.diff?.files === 1 ? "" : "s"} changed (+{r.diff?.additions ?? 0} −{r.diff?.deletions ?? 0})</p>
+            <p>{r.findings.length} comment{r.findings.length === 1 ? "" : "s"} posted, {r.dropped} dropped by ranking</p>
             <p>{usd(r.usage?.costUsd ?? 0)} · {secs(r.duration_ms)}</p>
           </section>
         </aside>
