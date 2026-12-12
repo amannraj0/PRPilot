@@ -98,11 +98,12 @@ Full details: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 **Benchmark:** 36 pull requests against three small projects with their own test suites: a checkout library and a rate-limit toolkit in Python, and a task tracker in TypeScript. 30 PRs hide one bug each (off-by-one, wrong operator, missing lock, SQL injection, unchecked signature, shared mutable default, …). 6 PRs are correct and should get no comments. About half of the bugs break an existing test; the other half pass every test.
 
 <!-- results:start -->
-| Reviewer | Model | Bugs caught | Precision | False positives per PR | Clean PRs flagged | Cost / PR |
-|---|---|---|---|---|---|---|
-| Baseline (tests + 11 lint rules, no AI) | none | **47%** (14/30) | 93% | 0.03 | 0% | $0 |
+| Reviewer | Model | Bugs caught | …that tests catch | …that tests miss | Precision | False positives per PR | Clean PRs flagged | Cost / PR |
+|---|---|---|---|---|---|---|---|---|
+| Baseline (tests + 11 lint rules, no AI) | none | **47%** (14/30) | 81% | 7% | 93% | 0.03 | 0% | $0.0000 |
+| Single agent | gemini-2.5-flash | **83%** (25/30) | 94% | 71% | 96% | 0.03 | 0% | $0.0060 |
 
-Single-agent and planner + reviewer results are produced by the [Eval workflow](.github/workflows/eval.yml) and appear here and on the [website](https://prpilot.vercel.app/benchmark) once it has run.
+<sub>Generated from [eval/results](eval/results) on 2026-12-12. Re-run with the Eval workflow or `npm run eval`.</sub>
 <!-- results:end -->
 
 - **Caught** = a comment on the bug's file within 3 lines of it. **False positive** = any other comment above "nit".
