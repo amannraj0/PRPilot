@@ -105,6 +105,8 @@ export async function handle(req: Req): Promise<Res> {
       const live = hasDatabase() ? await store.listReviews(Number(req.query.get("limit") ?? 50)).catch(() => []) : [];
       return json(200, { live, demo: (showcase as any[]).map(({ trace, diffText, ...rest }) => rest) });
     }
+    if (p === "/api/demo-full") return json(200, showcase, { "cache-control": "public, max-age=300" });
+
     const rm = /^\/api\/reviews\/(demo-[\w-]+|\d+)$/.exec(p);
     if (rm && req.method === "GET") {
       if (rm[1].startsWith("demo-")) {

@@ -23,11 +23,23 @@ export async function withRetry<T>(fn: () => Promise<T>, maxRetries: number, lab
       const err = e as LLMError;
       attempt++;
       if (!err.retryable || attempt > maxRetries) throw e;
-      const wait = Math.min(30_000, 1000 * 2 ** (attempt - 1)) + Math.floor(Math.random() * 400);
+      const wait = Math.min(60_000, (err.status === 429 ? 8000 : 1000) * 2 ** (attempt - 1)) + Math.floor(Math.random() * 400);
       if (process.env.PRPILOT_DEBUG) console.error(`[${label}] retry ${attempt} in ${wait}ms: ${err.message}`);
       await new Promise((r) => setTimeout(r, wait));
     }
   }
+}
+
+/** Spaces out requests when PRPILOT_RPM is set (free tiers allow ~10-15 requests/minute). */
+let nextSlot = 0;
+export async function rateLimit(): Promise<void> {
+  const rpm = Number(process.env.PRPILOT_RPM ?? 0);
+  if (!rpm) return;
+  const gap = 60_000 / rpm;
+  const now = Date.now();
+  const at = Math.max(now, nextSlot);
+  nextSlot = at + gap;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
 }
 
 export class OpenAICompatLLM implements LLM {
@@ -69,6 +81,7 @@ export class OpenAICompatLLM implements LLM {
     }
 
     const call = async () => {
+      await rateLimit();
       const res = await fetch(`${this.cfg.baseUrl.replace(/\/$/, "")}/chat/completions`, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${this.cfg.apiKey}`, ...this.cfg.headers },

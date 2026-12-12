@@ -270,7 +270,7 @@ async function main() {
         const detect = c.kind === "bug" ? await testsDetectBug(sandbox, c, m.dir, m.base) : null;
         const r = await reviewPullRequest({ ws: new Workspace(m.dir, m.base, m.head), pr: { repo: `fixtures/${c.repo}`, title: c.title, body: c.body }, llm, sandbox, mode });
         scores[idx] = scoreCase(c, r, detect);
-        traces[c.id] = { summary: r.summary, findings: r.findings, dropped: r.dropped.length, usage: r.usage, trace: r.trace.map((s) => ({ i: s.i, kind: s.kind, name: s.name, agent: s.agent, ms: s.durationMs, in: s.inputTokens, out: s.outputTokens })) };
+        traces[c.id] = { mode: r.mode, model: r.model, summary: r.summary, findings: r.findings, dropped: r.dropped.length, tests: r.tests, usage: r.usage, durationMs: r.durationMs, diff: r.diff, stopReason: r.stopReason, trace: r.trace };
         const s = scores[idx];
         console.log(`  ${c.id.padEnd(6)} ${c.kind === "bug" ? (s.caught ? "CAUGHT" : "missed") : s.findings - s.nits ? "FLAGGED" : "clean "}  fp=${s.falsePositives.length} findings=${s.findings} steps=${s.steps} $${s.costUsd.toFixed(4)} ${s.stopReason}`);
       } catch (e) {

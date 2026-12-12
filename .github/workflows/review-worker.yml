@@ -1,0 +1,41 @@
+# The PR Pilot worker. The webhook (on Vercel) puts a job in the Postgres
+# queue and starts this workflow; the worker claims jobs with
+# SELECT ... FOR UPDATE SKIP LOCKED, so several runs can work in parallel.
+# A schedule sweeps up anything left behind (e.g. a dispatch that failed).
+name: Review worker
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pre-pull sandbox images
+        run: docker pull -q python:3.12-slim & docker pull -q node:22-slim & wait
+      - name: Drain the queue
+        run: npm run worker -- --drain
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PRPILOT_SECRET: ${{ secrets.PRPILOT_SECRET }}
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+          PRPILOT_SANDBOX: docker
+          PRPILOT_MODEL: ${{ vars.PRPILOT_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

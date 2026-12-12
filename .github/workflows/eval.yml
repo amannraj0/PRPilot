@@ -1,0 +1,61 @@
+# Runs the benchmark (36 PRs, 30 planted bugs) with the real sandbox and a
+# real model, then commits the results so the README and website show them.
+name: Eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      modes:
+        description: "Space-separated reviewer modes"
+        default: "baseline single planner"
+      model:
+        description: "Optional model override (e.g. gemini-2.5-flash)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: docker pull -q python:3.12-slim & docker pull -q node:22-slim & wait
+      - name: Run eval
+        env:
+          PRPILOT_SANDBOX: docker
+          PRPILOT_TEST_TIMEOUT: "45"
+          PRPILOT_RPM: ${{ vars.PRPILOT_RPM || '12' }}
+          PRPILOT_MODEL: ${{ inputs.model || vars.PRPILOT_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          for m in ${{ inputs.modes }}; do
+            npx tsx eval/run.ts --mode "$m" --sandbox docker
+          done
+          npx tsx eval/showcase.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: eval/results/
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval/results eval/cases
+          git diff --cached --quiet || git commit -m "eval: update results ($(date -u +%Y-%m-%d))"
+          git push

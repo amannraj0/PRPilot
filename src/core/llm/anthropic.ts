@@ -1,6 +1,6 @@
 /** Native Anthropic Messages API client with tool use. */
 import { ChatMessage, ChatOptions, ChatResponse, LLM, LLMError, ToolSpec } from "./types.ts";
-import { withRetry } from "./openai.ts";
+import { withRetry, rateLimit } from "./openai.ts";
 
 export class AnthropicLLM implements LLM {
   readonly provider = "anthropic";
@@ -42,6 +42,7 @@ export class AnthropicLLM implements LLM {
       else if (tc && typeof tc === "object") body.tool_choice = { type: "tool", name: tc.name };
     }
     return withRetry(async () => {
+      await rateLimit();
       const res = await fetch(`${this.baseUrl}/v1/messages`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": this.apiKey, "anthropic-version": "2023-06-01" },

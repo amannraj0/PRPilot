@@ -2,7 +2,7 @@
   "mode": "baseline",
   "model": "baseline (no LLM)",
   "sandbox": "process",
-  "startedAt": "2026-12-12T09:48:16.336Z",
+  "startedAt": "2026-12-12T09:56:28.686Z",
   "cases": 36,
   "bugCases": 30,
   "cleanCases": 6,
@@ -17,7 +17,7 @@
   "totalCostUsd": 0,
   "meanCostUsd": 0,
   "meanSteps": 0,
-  "meanDurationMs": 1202,
+  "meanDurationMs": 1332,
   "byRepo": {
     "shopcart": {
       "caught": 5,
@@ -76,7 +76,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 404,
+      "durationMs": 401,
       "stopReason": "submitted"
     },
     {
@@ -93,7 +93,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 177,
+      "durationMs": 228,
       "stopReason": "submitted"
     },
     {
@@ -116,7 +116,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 374,
+      "durationMs": 430,
       "stopReason": "submitted"
     },
     {
@@ -133,7 +133,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 155,
+      "durationMs": 179,
       "stopReason": "submitted"
     },
     {
@@ -156,7 +156,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 401,
+      "durationMs": 354,
       "stopReason": "submitted"
     },
     {
@@ -173,7 +173,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 120,
+      "durationMs": 125,
       "stopReason": "submitted"
     },
     {
@@ -196,7 +196,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 347,
+      "durationMs": 421,
       "stopReason": "submitted"
     },
     {
@@ -213,7 +213,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 137,
+      "durationMs": 172,
       "stopReason": "submitted"
     },
     {
@@ -236,7 +236,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 137,
+      "durationMs": 188,
       "stopReason": "submitted"
     },
     {
@@ -252,14 +252,14 @@
       },
       "falsePositives": [],
       "nits": 0,
-      "findings": 1,
+      "findings": 2,
       "testsDetect": true,
       "costUsd": 0,
       "inputTokens": 0,
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 313,
+      "durationMs": 353,
       "stopReason": "submitted"
     },
     {
@@ -276,7 +276,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 153,
+      "durationMs": 146,
       "stopReason": "submitted"
     },
     {
@@ -293,7 +293,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 150,
+      "durationMs": 117,
       "stopReason": "submitted"
     },
     {
@@ -316,7 +316,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 350,
+      "durationMs": 378,
       "stopReason": "submitted"
     },
     {
@@ -333,7 +333,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 134,
+      "durationMs": 165,
       "stopReason": "submitted"
     },
     {
@@ -356,7 +356,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 271,
+      "durationMs": 392,
       "stopReason": "submitted"
     },
     {
@@ -379,7 +379,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 395,
+      "durationMs": 405,
       "stopReason": "submitted"
     },
     {
@@ -396,7 +396,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 162,
+      "durationMs": 145,
       "stopReason": "submitted"
     },
     {
@@ -419,7 +419,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 331,
+      "durationMs": 304,
       "stopReason": "submitted"
     },
     {
@@ -436,7 +436,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 20094,
+      "durationMs": 20108,
       "stopReason": "submitted"
     },
     {
@@ -453,7 +453,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 155,
+      "durationMs": 175,
       "stopReason": "submitted"
     },
     {
@@ -470,7 +470,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 148,
+      "durationMs": 228,
       "stopReason": "submitted"
     },
     {
@@ -487,7 +487,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 322,
+      "durationMs": 422,
       "stopReason": "submitted"
     },
     {
@@ -504,7 +504,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 81,
+      "durationMs": 209,
       "stopReason": "submitted"
     },
     {
@@ -521,7 +521,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 134,
+      "durationMs": 232,
       "stopReason": "submitted"
     },
     {
@@ -544,7 +544,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 2325,
+      "durationMs": 2556,
       "stopReason": "submitted"
     },
     {
@@ -567,7 +567,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 2022,
+      "durationMs": 2496,
       "stopReason": "submitted"
     },
     {
@@ -590,7 +590,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 2364,
+      "durationMs": 2488,
       "stopReason": "submitted"
     },
     {
@@ -607,7 +607,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1003,
+      "durationMs": 1375,
       "stopReason": "submitted"
     },
     {
@@ -624,7 +624,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1023,
+      "durationMs": 1368,
       "stopReason": "submitted"
     },
     {
@@ -647,7 +647,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 2300,
+      "durationMs": 2429,
       "stopReason": "submitted"
     },
     {
@@ -664,7 +664,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1096,
+      "durationMs": 1365,
       "stopReason": "submitted"
     },
     {
@@ -681,7 +681,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1266,
+      "durationMs": 1404,
       "stopReason": "submitted"
     },
     {
@@ -698,7 +698,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1116,
+      "durationMs": 1224,
       "stopReason": "submitted"
     },
     {
@@ -721,7 +721,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1285,
+      "durationMs": 2212,
       "stopReason": "submitted"
     },
     {
@@ -738,7 +738,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 1045,
+      "durationMs": 1460,
       "stopReason": "submitted"
     },
     {
@@ -755,7 +755,7 @@
       "outputTokens": 0,
       "steps": 0,
       "toolCalls": 0,
-      "durationMs": 995,
+      "durationMs": 1306,
       "stopReason": "submitted"
     }
   ]

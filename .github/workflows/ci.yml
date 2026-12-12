@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Pull sandbox image
+        run: docker pull python:3.12-slim
+      - name: Unit tests (including the Docker sandbox)
+        run: npm test
+        env:
+          PRPILOT_DOCKER_IMAGE: python:3.12-slim
+      - name: Eval smoke test (baseline, Docker sandbox)
+        run: npx tsx eval/run.ts --mode baseline --sandbox docker --cases sc-03,sc-09,rk-04,tb-06,tb-c1
+        env:
+          PRPILOT_TEST_TIMEOUT: "30"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:vercel

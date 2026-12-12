@@ -5,10 +5,14 @@
   "type": "module",
   "license": "MIT",
   "author": "Aman Raj",
-  "engines": { "node": ">=22" },
-  "bin": { "prpilot": "./bin/prpilot.mjs" },
+  "engines": {
+    "node": "22.x"
+  },
+  "bin": {
+    "prpilot": "./bin/prpilot.mjs"
+  },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p web/tsconfig.json --noEmit",
     "test": "vitest run",
     "review": "tsx src/cli.ts review",
     "eval": "tsx eval/run.ts",
@@ -16,22 +20,34 @@
     "dev:server": "tsx watch src/server/local.ts",
     "start": "tsx src/server/local.ts",
     "mcp": "tsx src/mcp/server.ts",
-    "build:web": "npm --prefix web run build",
-    "build:vercel": "node deploy/vercel/build.mjs"
+    "build:web": "vite build --config web/vite.config.ts",
+    "build:vercel": "npm run build:web && node deploy/vercel/build.mjs",
+    "dev:web": "vite --config web/vite.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ioredis": "^5.6.1",
+    "motion": "^15.0.2",
     "pg": "^8.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "yaml": "^2.8.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
     "@types/pg": "^8.15.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2",
+    "vite": "^8.4.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
   }
 }

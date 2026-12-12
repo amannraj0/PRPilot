@@ -1,0 +1,36 @@
+# Everything on one machine: API + website, worker, Postgres and Redis.
+#   cp .env.example .env   # add a model key and PRPILOT_SECRET
+#   docker compose up
+# The worker runs tests in sibling containers through the host Docker socket.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: prpilot, POSTGRES_PASSWORD: prpilot, POSTGRES_DB: prpilot }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U prpilot"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://prpilot:prpilot@postgres:5432/prpilot
+      REDIS_URL: redis://redis:6379
+      QUEUE: redis
+    ports: ["8787:8787"]
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_started } }
+  worker:
+    build: .
+    command: ["npx", "tsx", "src/worker/run-job.ts", "--loop"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://prpilot:prpilot@postgres:5432/prpilot
+      REDIS_URL: redis://redis:6379
+      QUEUE: redis
+      PRPILOT_SANDBOX: docker
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp:/tmp   # sandbox copies are created in /tmp and bind-mounted into test containers
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_started } }
+volumes:
+  pgdata:
