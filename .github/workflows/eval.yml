@@ -48,7 +48,7 @@ jobs:
             npx tsx eval/run.ts --mode "$m" --sandbox docker
           done
           npx tsx eval/showcase.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: eval-results
           path: eval/results/
