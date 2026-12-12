@@ -273,7 +273,7 @@ async function main() {
         traces[c.id] = { mode: r.mode, model: r.model, summary: r.summary, findings: r.findings, dropped: r.dropped.length, tests: r.tests, usage: r.usage, durationMs: r.durationMs, diff: r.diff, stopReason: r.stopReason, trace: r.trace };
         const s = scores[idx];
         console.log(`  ${c.id.padEnd(6)} ${c.kind === "bug" ? (s.caught ? "CAUGHT" : "missed") : s.findings - s.nits ? "FLAGGED" : "clean "}  fp=${s.falsePositives.length} findings=${s.findings} steps=${s.steps} $${s.costUsd.toFixed(4)} ${s.stopReason}`);
-        if (s.stopReason !== "submitted") console.log(`         ${r.summary.slice(0, 600)}`);
+        if (s.stopReason !== "submitted") console.log(`         ${r.summary.replace(/\s+/g, " ").slice(0, 900)}`);
       } catch (e) {
         console.error(`  ${c.id} ERROR ${(e as Error).message}`);
         scores[idx] = { id: c.id, repo: c.repo, kind: c.kind, caught: c.kind === "bug" ? false : null, falsePositives: [], nits: 0, findings: 0, testsDetect: null, costUsd: 0, inputTokens: 0, outputTokens: 0, steps: 0, toolCalls: 0, durationMs: 0, stopReason: "error", error: (e as Error).message };
