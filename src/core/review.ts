@@ -151,7 +151,7 @@ export async function reviewPullRequest(req: ReviewRequest): Promise<ReviewResul
         system: reviewerSystem({ conventions, testsAvailable: runTests && c.run_tests, language: plan.language }),
         user: reviewerUser(req.pr, diffText, stats, `${c.focus} (files: ${c.files.join(", ") || "any"})`),
       });
-      if (r.stopReason !== "submitted") stopReason = r.stopReason;
+      if (r.stopReason !== "submitted") { stopReason = r.stopReason; if (r.detail) summaries.push(`Reviewer ${i + 1} stopped early (${r.stopReason}: ${r.detail}).`); }
       raw.push(...(r.output?.findings ?? []).map((f) => ({ ...f, source: `reviewer-${i + 1}` })));
       if (r.output?.summary) summaries.push(r.output.summary);
       if (budget.exhausted()) break;
