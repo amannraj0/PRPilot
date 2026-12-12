@@ -11,6 +11,9 @@ on:
       model:
         description: "Optional model override (e.g. gemini-2.5-flash)"
         default: ""
+      cases:
+        description: "Optional comma-separated case ids (a smoke run; results are not committed)"
+        default: ""
 
 permissions:
   contents: write
@@ -45,14 +48,19 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           for m in ${{ inputs.modes }}; do
-            npx tsx eval/run.ts --mode "$m" --sandbox docker
+            if [ -n "${{ inputs.cases }}" ]; then
+              npx tsx eval/run.ts --mode "$m" --sandbox docker --cases "${{ inputs.cases }}"
+            else
+              npx tsx eval/run.ts --mode "$m" --sandbox docker
+            fi
           done
-          npx tsx eval/showcase.ts
+          [ -n "${{ inputs.cases }}" ] || npx tsx eval/showcase.ts
       - uses: actions/upload-artifact@v7
         with:
           name: eval-results
           path: eval/results/
       - name: Commit results
+        if: inputs.cases == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
