@@ -58,7 +58,7 @@ export class OpenAICompatLLM implements LLM {
         return {
           role: "assistant",
           content: m.content || (m.tool_calls?.length ? null : ""),
-          ...(m.tool_calls?.length ? { tool_calls: m.tool_calls.map((t) => ({ id: t.id, type: "function", function: { name: t.name, arguments: t.arguments } })) } : {}),
+          ...(m.tool_calls?.length ? { tool_calls: m.tool_calls.map((t) => ({ id: t.id, type: "function", function: { name: t.name, arguments: t.arguments }, ...(t.extra ? { extra_content: t.extra } : {}) })) } : {}),
         };
       }
       if (m.role === "tool") return { role: "tool", tool_call_id: m.tool_call_id, content: m.content };
@@ -108,6 +108,7 @@ export class OpenAICompatLLM implements LLM {
           id: t.id || `call_${Date.now()}_${i}`,
           name: t.function?.name ?? "",
           arguments: typeof t.function?.arguments === "string" ? t.function.arguments : JSON.stringify(t.function?.arguments ?? {}),
+          ...(t.extra_content ? { extra: t.extra_content } : {}),
         })),
         usage: { inputTokens: json.usage?.prompt_tokens ?? 0, outputTokens: json.usage?.completion_tokens ?? 0 },
         model: json.model ?? this.model,
