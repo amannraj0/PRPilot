@@ -7,8 +7,9 @@ const ICON: Record<string, string> = { critical: "🛑", high: "🔴", medium: "
 
 export const MARKER = "<!-- prpilot:finding";
 
-function escapeAttr(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/-->/g, "—>").replace(/\n/g, " ");
+/** The marker payload is base64url JSON, so nothing in a title can end the HTML comment early. */
+function encodeMarker(v: { title: string; path: string }): string {
+  return Buffer.from(JSON.stringify(v)).toString("base64url");
 }
 
 export function commentBody(f: RankedFinding): string {
@@ -20,7 +21,7 @@ export function commentBody(f: RankedFinding): string {
   if (f.suggestion) parts.push("", "```suggestion", f.suggestion.replace(/\n$/, ""), "```");
   if (f.evidence) parts.push("", `<details><summary>Evidence</summary>\n\n\`\`\`\n${f.evidence}\n\`\`\`\n</details>`);
   parts.push("", `<sub>Confidence ${Math.round(f.confidence * 100)}%. Wrong? Reply \`@prpilot false positive\` and PR Pilot will not raise this again in this repo.</sub>`);
-  parts.push(`${MARKER} title="${escapeAttr(f.title)}" path="${escapeAttr(f.path)}" -->`);
+  parts.push(`${MARKER} ${encodeMarker({ title: f.title, path: f.path })} -->`);
   return parts.join("\n");
 }
 
@@ -74,9 +75,14 @@ export function checkConclusion(r: ReviewResult): "success" | "neutral" {
 
 /** Recover the finding title from a PR Pilot comment body (for false-positive replies). */
 export function parseMarker(body: string): { title: string; path: string } | null {
-  const m = /<!-- prpilot:finding title="([^"]*)" path="([^"]*)" -->/.exec(body);
-  const un = (x: string) => x.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-  return m ? { title: un(m[1]), path: un(m[2]) } : null;
+  const m = /<!-- prpilot:finding ([A-Za-z0-9_-]+) -->/.exec(body);
+  if (!m) return null;
+  try {
+    const v = JSON.parse(Buffer.from(m[1], "base64url").toString("utf8"));
+    return typeof v?.title === "string" && typeof v?.path === "string" ? { title: v.title, path: v.path } : null;
+  } catch {
+    return null;
+  }
 }
 
 /** The GitHub App manifest used by the one-click setup page. */

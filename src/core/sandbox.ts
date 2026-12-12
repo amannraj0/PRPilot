@@ -210,6 +210,13 @@ export interface TestSummary {
   tail: string;
 }
 
+function stripRoot(p: string, root: string): string {
+  let out = p.startsWith(root + "/") ? p.slice(root.length + 1) : p;
+  const k = out.indexOf("prpilot-run-");
+  if (k >= 0) out = out.slice(out.indexOf("/", k) + 1);
+  return out;
+}
+
 /** Parse unittest / node:test / pytest output into something compact for the model. */
 export function summariseTestOutput(r: RunResult, repoRootInSandbox = "/work"): TestSummary {
   const out = r.output;
@@ -235,22 +242,33 @@ export function summariseTestOutput(r: RunResult, repoRootInSandbox = "/work"): 
     const msgLines = b.trim().split("\n").filter((l) => l.trim() && !/^-{10,}$/.test(l));
     failures.push({
       name: head[3] ? `${head[3]}` : head[2],
-      location: loc ? { path: loc.path.replace(new RegExp(`^${repoRootInSandbox}/?`), "").replace(/^.*?prpilot-run-[0-9a-f]+\//, ""), line: loc.line } : undefined,
+      location: loc ? { path: stripRoot(loc.path, repoRootInSandbox), line: loc.line } : undefined,
       message: msgLines.slice(-3).join(" | ").slice(0, 400),
     });
   }
-  // node:test: "not ok 2 - name" followed by a YAML block with "location: '/work/x.test.js:12:3'"
-  for (const nm of out.matchAll(/^\s*not ok \d+ - (.+)$([\s\S]*?)(?=^\s*(?:ok|not ok) \d+ |^# |$(?![\s\S]))/gm)) {
-    const body = nm[2];
-    if (/^\s*# Subtest/m.test(body) && !/error:/.test(body)) continue;
-    const loc = /location: '([^']+?):(\d+):\d+'/.exec(body);
-    const err = /error: \|?-?\s*\n?\s*['"]?([^\n'"]+)/.exec(body);
-    const stack = [...body.matchAll(/\(?((?:\/[^\s():]+)+\.(?:m?[jt]s)):(\d+):\d+\)?/g)].map((s) => ({ path: s[1], line: Number(s[2]) })).filter((s) => !s.path.includes("node_modules") && !s.path.includes("node:"));
+  // node:test: "not ok 2 - name" followed by a YAML block with "location: '/work/x.test.js:12:3'".
+  // Parsed line by line (no backtracking-heavy regexes over untrusted output).
+  const lines = out.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const head = /^\s*not ok \d+ - (.*)$/.exec(lines[i]);
+    if (!head) continue;
+    const bodyLines: string[] = [];
+    for (let j = i + 1; j < lines.length && !/^\s*(?:ok|not ok) \d+ /.test(lines[j]) && !/^# /.test(lines[j]); j++) bodyLines.push(lines[j]);
+    const body = bodyLines.join("\n");
+    if (/^\s*# Subtest/m.test(body) && !body.includes("error:")) continue;
+    const loc = /location: '([^']+):(\d+):\d+'/.exec(body);
+    const errLine = bodyLines.findIndex((l) => /^\s*error:/.test(l));
+    const errText = errLine >= 0 ? (bodyLines[errLine].replace(/^\s*error:\s*\|?-?\s*/, "") || bodyLines[errLine + 1] || "").trim().replace(/^['"]|['"]$/g, "") : "";
+    const stack: { path: string; line: number }[] = [];
+    for (const l of bodyLines) {
+      const m = /(\/[^\s():]+\.m?[jt]s):(\d+):\d+/.exec(l);
+      if (m && !m[1].includes("node_modules")) stack.push({ path: m[1], line: Number(m[2]) });
+    }
     const where = stack[0] ?? (loc ? { path: loc[1], line: Number(loc[2]) } : undefined);
     failures.push({
-      name: nm[1].trim(),
-      location: where ? { path: where.path.replace(new RegExp(`^${repoRootInSandbox}/?`), "").replace(/^.*?prpilot-run-[0-9a-f]+\//, ""), line: where.line } : undefined,
-      message: (err?.[1] ?? "").slice(0, 300),
+      name: head[1].trim(),
+      location: where ? { path: stripRoot(where.path, repoRootInSandbox), line: where.line } : undefined,
+      message: errText.slice(0, 300),
     });
   }
   const tail = out.length > 3000 ? "…" + out.slice(-3000) : out;

@@ -31,7 +31,7 @@ export interface Res {
 
 const json = (status: number, data: unknown, headers: Record<string, string> = {}): Res => ({
   status,
-  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers },
   body: JSON.stringify(data),
 });
 
@@ -165,7 +165,7 @@ export async function handle(req: Req): Promise<Res> {
       return { status: 302, headers: { location: `/setup?created=${encodeURIComponent(creds.slug ?? "")}`, "set-cookie": "prpilot_state=; Path=/; Max-Age=0" }, body: "" };
     }
 
-    return json(404, { error: `no route for ${req.method} ${p}` });
+    return json(404, { error: "not found" });
   } catch (e) {
     console.error(e);
     return json(500, { error: (e as Error).message });
