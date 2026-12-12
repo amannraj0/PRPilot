@@ -85,6 +85,9 @@ export class DockerSandbox implements Sandbox {
       "--memory", `${lim.memoryMb}m`, "--memory-swap", `${lim.memoryMb}m`,
       "--pids-limit", String(lim.pids),
       "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+      // Run as the host user that owns the scratch copy: no root inside, and
+      // no CAP_DAC_OVERRIDE needed to read the files.
+      ...(typeof process.getuid === "function" ? ["--user", `${process.getuid()}:${process.getgid!()}`] : []),
       "--tmpfs", "/tmp:rw,size=256m",
       "-e", "HOME=/tmp", "-e", "PYTHONDONTWRITEBYTECODE=1", "-e", "CI=1", "-e", "NO_COLOR=1",
       "-v", `${work}:/work`, "-w", "/work",
@@ -100,7 +103,7 @@ export class DockerSandbox implements Sandbox {
       timedOut: r.timedOut,
       durationMs: Date.now() - started,
       output: r.out,
-      isolation: `docker ${opts.image ?? this.defaultImage}, network=${opts.network ? "on" : "none"}, cpus=${lim.cpus}, mem=${lim.memoryMb}MB, pids=${lim.pids}, timeout=${lim.timeoutSec}s`,
+      isolation: `docker ${opts.image ?? this.defaultImage}, network=${opts.network ? "on" : "none"}, cpus=${lim.cpus}, mem=${lim.memoryMb}MB, pids=${lim.pids}, timeout=${lim.timeoutSec}s, non-root`,
     };
   }
 }
