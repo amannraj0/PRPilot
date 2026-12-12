@@ -1,0 +1,32 @@
+diff --git a/ratekit/storage.py b/ratekit/storage.py
+index b251f89..d6d139f 100644
+--- a/ratekit/storage.py
++++ b/ratekit/storage.py
+@@ -28,6 +28,9 @@ class FileStore:
+         with open(self._path(name), "rb") as f:
+             return f.read()
+ 
++    def exists(self, name: str) -> bool:
++        return self._path(name).is_file()
++
+     def list(self, prefix: str = "") -> list:
+         names = (str(p.relative_to(self.root)) for p in self.root.rglob("*") if p.is_file())
+         return sorted(n for n in names if n.startswith(prefix))
+diff --git a/tests/test_storage.py b/tests/test_storage.py
+index 6ec4204..d4f087a 100644
+--- a/tests/test_storage.py
++++ b/tests/test_storage.py
+@@ -12,6 +12,13 @@ class StorageTest(unittest.TestCase):
+             self.assertEqual(s.read("a/b.txt"), b"hi")
+             self.assertEqual(s.list(), ["a/b.txt"])
+ 
++    def test_exists(self):
++        with tempfile.TemporaryDirectory() as d:
++            s = FileStore(d)
++            self.assertFalse(s.exists("x"))
++            s.write("x", b"1")
++            self.assertTrue(s.exists("x"))
++
+     def test_rejects_parent_dir(self):
+         with tempfile.TemporaryDirectory() as d:
+             with self.assertRaises(UnsafePath):

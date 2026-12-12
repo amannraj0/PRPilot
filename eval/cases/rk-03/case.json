@@ -1,0 +1,14 @@
+{
+  "id": "rk-03",
+  "repo": "ratekit",
+  "title": "Make cache expiry check clearer",
+  "body": "Readability only.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/cache.py",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "Entries are served one tick past their TTL; an entry read exactly at expiry is still returned.",
+    "line": 22
+  }
+}

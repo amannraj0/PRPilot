@@ -1,0 +1,14 @@
+{
+  "id": "tb-01",
+  "repo": "taskboard",
+  "title": "Readability: early-continue in addBusinessDays",
+  "body": "No behaviour change intended.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/dates.ts",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Sundays are now counted as business days (`!weekend || wd !== 6` is true for wd=0).",
+    "line": 11
+  }
+}

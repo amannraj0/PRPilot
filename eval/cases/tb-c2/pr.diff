@@ -1,0 +1,17 @@
+diff --git a/src/stats.ts b/src/stats.ts
+index 3240afb..1ac3115 100644
+--- a/src/stats.ts
++++ b/src/stats.ts
+@@ -5,6 +5,12 @@ export function completionRate(tasks: Task[]): number {
+   return tasks.filter((t) => t.status === "done").length / tasks.length;
+ }
+ 
++export function byPriority(tasks: Task[]): Record<number, number> {
++  const out: Record<number, number> = {};
++  for (const t of tasks) out[t.priority] = (out[t.priority] ?? 0) + 1;
++  return out;
++}
++
+ export function byAssignee(tasks: Task[]): Record<string, number> {
+   const out: Record<string, number> = {};
+   for (const t of tasks) {

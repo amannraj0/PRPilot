@@ -1,0 +1,19 @@
+diff --git a/src/notify.ts b/src/notify.ts
+index e7d8617..0d197b8 100644
+--- a/src/notify.ts
++++ b/src/notify.ts
+@@ -7,11 +7,11 @@ export interface Sender {
+ /** Notify every assignee about their task. Returns how many messages were sent. */
+ export async function notifyAssignees(tasks: Task[], sender: Sender): Promise<number> {
+   let sent = 0;
+-  for (const t of tasks) {
+-    if (!t.assignee) continue;
++  tasks.forEach(async (t) => {
++    if (!t.assignee) return;
+     await sender.send(t.assignee, `Task #${t.id} "${t.title}" is ${t.status}`);
+     sent++;
+-  }
++  });
+   return sent;
+ }
+ 

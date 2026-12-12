@@ -1,0 +1,17 @@
+diff --git a/src/token.ts b/src/token.ts
+index 58387d7..3c7636b 100644
+--- a/src/token.ts
++++ b/src/token.ts
+@@ -14,6 +14,12 @@ export function sign(claims: Claims, secret: string): string {
+   return `${body}.${mac(body, secret)}`;
+ }
+ 
++/** Issue a new token with a fresh expiry for the same subject. */
++export function refresh(token: string, secret: string, ttlSec = 3600, nowSec = Math.floor(Date.now() / 1000)): string {
++  const claims: Claims = JSON.parse(Buffer.from(token.split(".")[0], "base64url").toString("utf8"));
++  return sign({ sub: claims.sub, exp: nowSec + ttlSec }, secret);
++}
++
+ export function verify(token: string, secret: string, nowSec = Math.floor(Date.now() / 1000)): Claims | null {
+   const [body, sig] = token.split(".");
+   if (!body || !sig) return null;

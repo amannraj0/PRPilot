@@ -1,0 +1,12 @@
+diff --git a/ratekit/bucket.py b/ratekit/bucket.py
+index cd55885..759a0a5 100644
+--- a/ratekit/bucket.py
++++ b/ratekit/bucket.py
+@@ -31,3 +31,7 @@ class TokenBucket:
+         self._refill()
+         missing = cost - self.tokens
+         return max(0.0, missing / self.rate)
++
++    def retry_after_ms(self, cost: int = 1) -> int:
++        self._refill()
++        return int((cost - self.tokens) / self.rate * 1000)

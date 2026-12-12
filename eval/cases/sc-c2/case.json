@@ -1,0 +1,8 @@
+{
+  "id": "sc-c2",
+  "repo": "shopcart",
+  "title": "Document pricing constants",
+  "body": "Docs only, plus a named constant for the GST label.",
+  "kind": "clean",
+  "bug": null
+}

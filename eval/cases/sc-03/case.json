@@ -1,0 +1,14 @@
+{
+  "id": "sc-03",
+  "repo": "shopcart",
+  "title": "Simplify format_inr",
+  "body": "Removes the separate sign handling, the f-string already handles it.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/money.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Negative amounts (refunds) format wrongly: floor division and modulo of negatives give ₹-2.50 for -150.",
+    "line": 11
+  }
+}

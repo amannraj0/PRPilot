@@ -1,0 +1,14 @@
+{
+  "id": "tb-05",
+  "repo": "taskboard",
+  "title": "Allow priority 0 for 'someday' tasks",
+  "body": "Product asked for a lowest-urgency bucket.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/tasks.ts",
+    "category": "bug",
+    "severity": "high",
+    "explain": "`||` treats 0 as missing, so the new priority 0 is silently stored as 3.",
+    "line": 39
+  }
+}

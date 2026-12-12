@@ -1,0 +1,8 @@
+{
+  "id": "rk-c1",
+  "repo": "ratekit",
+  "title": "Add jitter option to retry",
+  "body": "Spread retries from many clients.",
+  "kind": "clean",
+  "bug": null
+}

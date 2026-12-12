@@ -1,0 +1,14 @@
+{
+  "id": "rk-06",
+  "repo": "ratekit",
+  "title": "Simplify the retry loop",
+  "body": "Remove the special case for the last attempt.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/retry.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "delays has attempts-1 entries; on the final attempt delays[i] raises IndexError instead of RetryError.",
+    "line": 34
+  }
+}

@@ -1,0 +1,19 @@
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+index 03e2117..5300e5d 100644
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -33,6 +33,14 @@ def tax(cart: Cart, discount: int) -> int:
+     return percent_of(taxable_after, GST_RATE)
+ 
+ 
++def split_bill(cart: Cart, people: int) -> list:
++    """Each person's share of the order total, in paise."""
++    if people < 1:
++        raise ValueError("need at least one person")
++    total = quote(cart)["total"]
++    return [total // people] * people
++
++
+ def quote(cart: Cart) -> dict:
+     subtotal = cart.subtotal()
+     discount = bulk_discount(subtotal)

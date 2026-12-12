@@ -1,0 +1,14 @@
+{
+  "id": "rk-02",
+  "repo": "ratekit",
+  "title": "Add retry_after_ms for the Retry-After header",
+  "body": "Gateways want milliseconds.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/bucket.py",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "Returns a negative wait when tokens are available (no clamp to 0), producing an invalid Retry-After.",
+    "line": 37
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "rk-c2",
+  "repo": "ratekit",
+  "title": "Add FileStore.exists",
+  "body": "Needed by the upload dedupe check.",
+  "kind": "clean",
+  "bug": null
+}

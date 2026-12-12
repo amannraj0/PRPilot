@@ -1,0 +1,12 @@
+node_modules/
+dist/
+web/dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.prpilot/
+__pycache__/
+*.pyc
+coverage/

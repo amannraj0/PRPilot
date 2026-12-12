@@ -1,0 +1,14 @@
+{
+  "id": "sc-10",
+  "repo": "shopcart",
+  "title": "Allow creating a cart with initial items",
+  "body": "Used by the 'buy again' button.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/cart.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Mutable default: every Cart created without items shares one dict, so carts leak items into each other.",
+    "line": 24
+  }
+}

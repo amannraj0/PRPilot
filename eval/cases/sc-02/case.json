@@ -1,0 +1,14 @@
+{
+  "id": "sc-02",
+  "repo": "shopcart",
+  "title": "Add Cart.set_qty for the quantity stepper",
+  "body": "The new cart page has a +/- stepper, so we need to set an absolute quantity.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/cart.py",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "set_qty skips the MAX_QTY_PER_ITEM limit and accepts negative quantities (negative subtotal).",
+    "line": 59
+  }
+}

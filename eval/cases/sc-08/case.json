@@ -1,0 +1,14 @@
+{
+  "id": "sc-08",
+  "repo": "shopcart",
+  "title": "Add Inventory.restock for the warehouse sync job",
+  "body": "The nightly sync calls restock() from several worker threads.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/inventory.py",
+    "category": "concurrency",
+    "severity": "medium",
+    "explain": "restock updates stock without holding self._lock, racing with reserve/commit from other threads.",
+    "line": 31
+  }
+}

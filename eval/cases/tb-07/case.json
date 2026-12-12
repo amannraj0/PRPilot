@@ -1,0 +1,14 @@
+{
+  "id": "tb-07",
+  "repo": "taskboard",
+  "title": "Make withTimeout cancellable",
+  "body": "Pass an AbortSignal through.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/notify.ts",
+    "category": "performance",
+    "severity": "medium",
+    "explain": "The timer is never cleared: every call keeps a pending timer (and the process alive) for the full timeout even after p resolves.",
+    "line": 21
+  }
+}

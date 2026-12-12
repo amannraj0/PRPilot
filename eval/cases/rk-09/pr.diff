@@ -1,0 +1,13 @@
+diff --git a/ratekit/storage.py b/ratekit/storage.py
+index b251f89..caca5e2 100644
+--- a/ratekit/storage.py
++++ b/ratekit/storage.py
+@@ -14,7 +14,7 @@ class FileStore:
+ 
+     def _path(self, name: str) -> Path:
+         p = (self.root / name).resolve()
+-        if self.root not in p.parents:
++        if not str(p).startswith(str(self.root)):
+             raise UnsafePath(name)
+         return p
+ 

@@ -1,0 +1,8 @@
+{
+  "id": "tb-c2",
+  "repo": "taskboard",
+  "title": "Add byPriority to stats",
+  "body": "Chart of open work by priority.",
+  "kind": "clean",
+  "bug": null
+}

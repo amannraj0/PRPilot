@@ -1,0 +1,14 @@
+{
+  "id": "rk-01",
+  "repo": "ratekit",
+  "title": "Add TokenBucket.peek and simplify refill",
+  "body": "peek() lets the API return X-RateLimit-Remaining without consuming.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/bucket.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Refill no longer caps at capacity: after idling, a client can burst far beyond the limit.",
+    "line": 19
+  }
+}

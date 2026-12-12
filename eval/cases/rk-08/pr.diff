@@ -1,0 +1,13 @@
+diff --git a/ratekit/paginate.py b/ratekit/paginate.py
+index 0504851..b0370ca 100644
+--- a/ratekit/paginate.py
++++ b/ratekit/paginate.py
+@@ -17,6 +17,8 @@ def encode_cursor(offset: int) -> str:
+ def decode_cursor(cursor) -> int:
+     if not cursor:
+         return 0
++    if cursor.lstrip("-").isdigit():
++        return int(cursor)
+     try:
+         data = json.loads(base64.urlsafe_b64decode(cursor.encode()))
+         offset = int(data["o"])

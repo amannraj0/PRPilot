@@ -1,0 +1,22 @@
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+index 03e2117..58b4f1b 100644
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -3,7 +3,9 @@ from decimal import Decimal
+ from .cart import Cart
+ from .money import percent_of
+ 
++# Goods and Services Tax, in percent.
+ GST_RATE = Decimal("18")
++GST_LABEL = "GST 18%"
+ # (minimum subtotal in paise, percent off), highest tier first
+ BULK_TIERS = [(500_000, 10), (200_000, 5)]
+ FREE_SHIPPING_FROM = 99_900
+@@ -18,6 +20,7 @@ def bulk_discount(subtotal: int) -> int:
+ 
+ 
+ def shipping(subtotal_after_discount: int) -> int:
++    """Flat shipping fee, waived from FREE_SHIPPING_FROM upwards and for empty carts."""
+     if subtotal_after_discount == 0:
+         return 0
+     return 0 if subtotal_after_discount >= FREE_SHIPPING_FROM else SHIPPING_FEE

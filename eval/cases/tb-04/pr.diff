@@ -1,0 +1,14 @@
+diff --git a/src/permissions.ts b/src/permissions.ts
+index 7f027fd..57ccd31 100644
+--- a/src/permissions.ts
++++ b/src/permissions.ts
+@@ -10,8 +10,7 @@ export interface User {
+ /** Admins edit anything; members edit unassigned tasks and their own; viewers read only. */
+ export function canEdit(user: User, task: Task): boolean {
+   if (user.role === "admin") return true;
+-  if (user.role === "viewer") return false;
+-  return !task.assignee || task.assignee === user.id;
++  return user.role !== "viewer" || task.assignee === user.id;
+ }
+ 
+ export function canDelete(user: User): boolean {

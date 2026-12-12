@@ -1,0 +1,17 @@
+diff --git a/src/tasks.ts b/src/tasks.ts
+index b37a3c1..efb1851 100644
+--- a/src/tasks.ts
++++ b/src/tasks.ts
+@@ -74,6 +74,12 @@ export class TaskStore {
+       .map(copy);
+   }
+ 
++  count(status?: Status): number {
++    let n = 0;
++    for (const t of this.tasks.values()) if (!status || t.status === status) n++;
++    return n;
++  }
++
+   remove(id: number): boolean {
+     return this.tasks.delete(id);
+   }

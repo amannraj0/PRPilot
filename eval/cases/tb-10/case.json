@@ -1,0 +1,14 @@
+{
+  "id": "tb-10",
+  "repo": "taskboard",
+  "title": "Preserve tag case for display",
+  "body": "Users want to see tags as they typed them.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/tasks.ts",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "list() still filters with filter.tag.toLowerCase(), so tasks tagged 'Bug' no longer match any tag filter.",
+    "line": 48
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/src/tasks.ts b/src/tasks.ts
+index b37a3c1..9b253a1 100644
+--- a/src/tasks.ts
++++ b/src/tasks.ts
+@@ -70,7 +70,7 @@ export class TaskStore {
+       .filter((t) => !filter.status || t.status === filter.status)
+       .filter((t) => !filter.assignee || t.assignee === filter.assignee)
+       .filter((t) => !filter.tag || t.tags.includes(filter.tag.toLowerCase()))
+-      .sort((a, b) => a.priority - b.priority || a.id - b.id)
++      .sort((a, b) => (a.due! < b.due! ? -1 : 1) || a.priority - b.priority)
+       .map(copy);
+   }
+ 

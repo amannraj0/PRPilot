@@ -1,0 +1,14 @@
+{
+  "id": "tb-04",
+  "repo": "taskboard",
+  "title": "Simplify canEdit",
+  "body": "Fewer branches.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/permissions.ts",
+    "category": "security",
+    "severity": "high",
+    "explain": "Members can now edit tasks assigned to other people (authorization bypass).",
+    "line": 13
+  }
+}

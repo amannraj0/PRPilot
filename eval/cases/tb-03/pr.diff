@@ -1,0 +1,14 @@
+diff --git a/src/tasks.ts b/src/tasks.ts
+index b37a3c1..dc09a7b 100644
+--- a/src/tasks.ts
++++ b/src/tasks.ts
+@@ -53,8 +53,7 @@ export class TaskStore {
+   }
+ 
+   get(id: number): Task | undefined {
+-    const t = this.tasks.get(id);
+-    return t ? copy(t) : undefined;
++    return this.tasks.get(id);
+   }
+ 
+   move(id: number, status: Status): Task {

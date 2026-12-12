@@ -1,0 +1,12 @@
+diff --git a/ratekit/csvimport.py b/ratekit/csvimport.py
+index 521a447..5d0710f 100644
+--- a/ratekit/csvimport.py
++++ b/ratekit/csvimport.py
+@@ -18,7 +18,6 @@ def parse_users(text: str):
+             age = int(row["age"])
+         except (TypeError, ValueError):
+             errors.append(f"line {n}: age is not a number")
+-            continue
+         if not name:
+             errors.append(f"line {n}: name is empty")
+             continue

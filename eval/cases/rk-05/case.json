@@ -1,0 +1,14 @@
+{
+  "id": "rk-05",
+  "repo": "ratekit",
+  "title": "Add on_retry callback for logging",
+  "body": "So callers can log each failed attempt.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/retry.py",
+    "category": "error-handling",
+    "severity": "high",
+    "explain": "Catches every exception instead of retry_on, so non-retryable errors (e.g. ValueError) are retried and wrapped.",
+    "line": 32
+  }
+}

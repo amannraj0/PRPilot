@@ -1,0 +1,21 @@
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+index 03e2117..3ebe549 100644
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -5,14 +5,14 @@ from .money import percent_of
+ 
+ GST_RATE = Decimal("18")
+ # (minimum subtotal in paise, percent off), highest tier first
+-BULK_TIERS = [(500_000, 10), (200_000, 5)]
++BULK_TIERS = [(1_000_000, 15), (500_000, 10), (200_000, 5)]
+ FREE_SHIPPING_FROM = 99_900
+ SHIPPING_FEE = 4_900
+ 
+ 
+ def bulk_discount(subtotal: int) -> int:
+     for threshold, pct in BULK_TIERS:
+-        if subtotal >= threshold:
++        if subtotal > threshold:
+             return percent_of(subtotal, pct)
+     return 0
+ 

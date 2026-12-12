@@ -1,0 +1,14 @@
+{
+  "id": "tb-02",
+  "repo": "taskboard",
+  "title": "Sort tasks by due date first",
+  "body": "PMs want the board ordered by deadline.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/tasks.ts",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "Comparator never returns 0 and mishandles tasks without a due date (undefined compares false), so order is inconsistent and the priority tiebreak never runs.",
+    "line": 73
+  }
+}

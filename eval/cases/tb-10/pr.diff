@@ -1,0 +1,13 @@
+diff --git a/src/tasks.ts b/src/tasks.ts
+index b37a3c1..e362ff9 100644
+--- a/src/tasks.ts
++++ b/src/tasks.ts
+@@ -45,7 +45,7 @@ export class TaskStore {
+       priority,
+       assignee: input.assignee,
+       due: input.due,
+-      tags: (input.tags ?? []).map((t) => t.toLowerCase()),
++      tags: [...(input.tags ?? [])],
+       createdAt: now.toISOString(),
+     };
+     this.tasks.set(task.id, task);

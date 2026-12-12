@@ -1,0 +1,14 @@
+{
+  "id": "tb-08",
+  "repo": "taskboard",
+  "title": "Add token refresh endpoint helper",
+  "body": "Mobile clients refresh tokens before expiry.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/token.ts",
+    "category": "security",
+    "severity": "critical",
+    "explain": "refresh() decodes the payload without verifying the signature or expiry, so anyone can mint a valid token for any user.",
+    "line": 19
+  }
+}

@@ -1,0 +1,20 @@
+diff --git a/shopcart/coupons.py b/shopcart/coupons.py
+index 441cd23..e14121f 100644
+--- a/shopcart/coupons.py
++++ b/shopcart/coupons.py
+@@ -21,13 +21,13 @@ class CouponBook:
+         self._uses = {}
+ 
+     def add(self, c: Coupon) -> None:
+-        self._coupons[c.code.upper()] = c
++        self._coupons[c.code.strip().upper()] = c
+ 
+     def validate(self, code: str, subtotal: int, today: date) -> Coupon:
+         c = self._coupons.get(code.strip().upper())
+         if c is None:
+             raise CouponError("unknown coupon")
+-        if today > c.expires:
++        if today >= c.expires:  # expired on or after the expiry date
+             raise CouponError("coupon expired")
+         if subtotal < c.min_subtotal:
+             raise CouponError("subtotal too low for this coupon")

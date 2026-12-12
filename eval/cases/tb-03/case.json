@@ -1,0 +1,14 @@
+{
+  "id": "tb-03",
+  "repo": "taskboard",
+  "title": "Avoid copying in TaskStore.get",
+  "body": "Profiling showed copies in a hot path.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/tasks.ts",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Returns the internal object, so callers can mutate store state (status, tags) without validation.",
+    "line": 56
+  }
+}

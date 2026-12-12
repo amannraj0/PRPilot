@@ -1,0 +1,14 @@
+{
+  "id": "sc-05",
+  "repo": "shopcart",
+  "title": "Simplify tax calculation",
+  "body": "The proportional discount maths was hard to read.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/pricing.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "The whole discount is now taken off the taxable part, so carts with non-taxable items are under-taxed.",
+    "line": 31
+  }
+}

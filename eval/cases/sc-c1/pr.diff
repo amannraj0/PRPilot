@@ -1,0 +1,30 @@
+diff --git a/shopcart/catalog.py b/shopcart/catalog.py
+index 7ce4e98..5018890 100644
+--- a/shopcart/catalog.py
++++ b/shopcart/catalog.py
+@@ -20,6 +20,10 @@ class Catalog:
+     def add(self, p: Product) -> None:
+         self._by_sku[p.sku] = p
+ 
++    def by_category(self, category: str) -> list:
++        """Products in a category, cheapest first."""
++        return sorted((p for p in self._by_sku.values() if p.category == category), key=lambda p: (p.price, p.sku))
++
+     def search(self, text: str) -> list:
+         t = text.lower()
+         return [p for p in self._by_sku.values() if t in p.name.lower()]
+diff --git a/tests/test_cart.py b/tests/test_cart.py
+index e949e0b..17d58f6 100644
+--- a/tests/test_cart.py
++++ b/tests/test_cart.py
+@@ -35,6 +35,10 @@ class CartTest(unittest.TestCase):
+         self.cart.remove("TEA")
+         self.assertNotIn("TEA", self.cart.items)
+ 
++    def test_by_category(self):
++        names = [p.sku for p in self.cart.catalog.by_category("kitchen")]
++        self.assertEqual(names, ["MUG", "KETTLE"])
++
+     def test_carts_are_independent(self):
+         other = Cart(sample_catalog())
+         self.cart.add("TEA")

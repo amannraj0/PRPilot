@@ -1,0 +1,14 @@
+{
+  "id": "tb-09",
+  "repo": "taskboard",
+  "title": "Add median cycle time to stats",
+  "body": "Shows on the team dashboard.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/stats.ts",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Array.sort() without a comparator sorts numbers as strings ([10, 9, 2] -> [10, 2, 9]) and mutates the caller's array.",
+    "line": 11
+  }
+}

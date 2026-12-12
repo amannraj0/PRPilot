@@ -1,0 +1,19 @@
+diff --git a/src/notify.ts b/src/notify.ts
+index e7d8617..b2e315c 100644
+--- a/src/notify.ts
++++ b/src/notify.ts
+@@ -16,10 +16,10 @@ export async function notifyAssignees(tasks: Task[], sender: Sender): Promise<nu
+ }
+ 
+ /** Reject if `p` does not settle within `ms` milliseconds. */
+-export function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+-  let timer: ReturnType<typeof setTimeout> | undefined;
++export function withTimeout<T>(p: Promise<T>, ms: number, signal?: AbortSignal): Promise<T> {
+   const timeout = new Promise<never>((_, reject) => {
+-    timer = setTimeout(() => reject(new Error(`timed out after ${ms}ms`)), ms);
++    setTimeout(() => reject(new Error(`timed out after ${ms}ms`)), ms);
++    signal?.addEventListener("abort", () => reject(new Error("aborted")));
+   });
+-  return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
++  return Promise.race([p, timeout]);
+ }

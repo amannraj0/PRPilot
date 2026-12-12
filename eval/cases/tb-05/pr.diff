@@ -1,0 +1,15 @@
+diff --git a/src/tasks.ts b/src/tasks.ts
+index b37a3c1..0135372 100644
+--- a/src/tasks.ts
++++ b/src/tasks.ts
+@@ -36,8 +36,8 @@ export class TaskStore {
+   create(input: NewTask, now = new Date()): Task {
+     const title = input.title.trim();
+     if (!title) throw new Error("title is required");
+-    const priority = input.priority ?? 3;
+-    if (!Number.isInteger(priority) || priority < 1 || priority > 5) throw new Error("priority must be 1-5");
++    const priority = input.priority || 3;
++    if (!Number.isInteger(priority) || priority < 0 || priority > 5) throw new Error("priority must be 0-5");
+     const task: Task = {
+       id: this.nextId++,
+       title,

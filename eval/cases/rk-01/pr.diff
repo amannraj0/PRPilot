@@ -1,0 +1,20 @@
+diff --git a/ratekit/bucket.py b/ratekit/bucket.py
+index cd55885..b7fbd61 100644
+--- a/ratekit/bucket.py
++++ b/ratekit/bucket.py
+@@ -16,9 +16,14 @@ class TokenBucket:
+     def _refill(self) -> None:
+         now = self.clock()
+         elapsed = now - self.updated
+-        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
++        self.tokens += elapsed * self.rate
+         self.updated = now
+ 
++    def peek(self) -> int:
++        """Whole tokens currently available."""
++        self._refill()
++        return int(self.tokens)
++
+     def allow(self, cost: int = 1) -> bool:
+         self._refill()
+         if self.tokens >= cost:

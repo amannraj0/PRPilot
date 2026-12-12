@@ -1,0 +1,21 @@
+diff --git a/ratekit/paginate.py b/ratekit/paginate.py
+index 0504851..4dc465a 100644
+--- a/ratekit/paginate.py
++++ b/ratekit/paginate.py
+@@ -8,6 +8,7 @@ class Page:
+     items: list
+     next_cursor: str | None
+     total: int
++    has_more: bool = False
+ 
+ 
+ def encode_cursor(offset: int) -> str:
+@@ -33,5 +34,6 @@ def paginate(items: list, cursor=None, limit: int = 20) -> Page:
+     start = decode_cursor(cursor)
+     chunk = items[start:start + limit]
+     end = start + len(chunk)
+-    nxt = encode_cursor(end) if end < len(items) else None
+-    return Page(chunk, nxt, len(items))
++    has_more = end <= len(items)
++    nxt = encode_cursor(end) if has_more else None
++    return Page(chunk, nxt, len(items), has_more)

@@ -1,0 +1,1911 @@
+{
+ "sc-04": {
+  "summary": "Baseline review (no language model). All tests pass (25 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 143
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-02": {
+  "summary": "Baseline review (no language model). All tests pass (25 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 171
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-03": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "shopcart/money.py",
+    "line": 11,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_format_negative",
+    "body": "`tests.test_money.MoneyTest.test_format_negative` passes on the base branch and fails with this change. Failure: + -₹1.50 | Ran 25 tests in 0.003s | FAILED (failures=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_money.MoneyTest.test_format_negative",
+    "source": "tests",
+    "anchor": {
+     "path": "shopcart/money.py",
+     "line": 11
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 251
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 118
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-01": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "shopcart/pricing.py",
+    "line": 8,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_bulk_discount_at_threshold",
+    "body": "`tests.test_pricing.PricingTest.test_bulk_discount_at_threshold` passes on the base branch and fails with this change. Failure: AssertionError: 0 != 10000 | Ran 25 tests in 0.001s | FAILED (failures=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_pricing.PricingTest.test_bulk_discount_at_threshold",
+    "source": "tests",
+    "anchor": {
+     "path": "shopcart/pricing.py",
+     "line": 8
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 265
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 121
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-06": {
+  "summary": "Baseline review (no language model). All tests pass (25 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 115
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-08": {
+  "summary": "Baseline review (no language model). All tests pass (25 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 131
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-05": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "shopcart/pricing.py",
+    "line": 31,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_tax_mixed_cart",
+    "body": "`tests.test_pricing.PricingTest.test_tax_mixed_cart` passes on the base branch and fails with this change. Failure: AssertionError: 25200 != 25650 | Ran 25 tests in 0.002s | FAILED (failures=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_pricing.PricingTest.test_tax_mixed_cart",
+    "source": "tests",
+    "anchor": {
+     "path": "shopcart/pricing.py",
+     "line": 31
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 181
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 213
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-09": {
+  "summary": "Baseline review (no language model). All tests pass (25 run). 1 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "shopcart/orders.py",
+    "line": 29,
+    "severity": "high",
+    "category": "security",
+    "confidence": 0.7,
+    "title": "SQL built from string formatting (injection risk)",
+    "body": "Values are interpolated into the SQL text. Pass them as query parameters instead.",
+    "source": "rule:py-sql-format",
+    "anchor": {
+     "path": "shopcart/orders.py",
+     "line": 29
+    },
+    "score": 2.8,
+    "mergedFrom": 1
+   }
+  ],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 129
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-07": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "shopcart/coupons.py",
+    "line": 40,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_max_uses",
+    "body": "`tests.test_coupons.CouponTest.test_max_uses` passes on the base branch and fails with this change. Failure: shopcart.coupons.CouponError: coupon fully used | Ran 25 tests in 0.001s | FAILED (errors=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_coupons.CouponTest.test_max_uses",
+    "source": "tests",
+    "anchor": {
+     "path": "shopcart/coupons.py",
+     "line": 40
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 211
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 130
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-c1": {
+  "summary": "Baseline review (no language model). All tests pass (26 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 149
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-10": {
+  "summary": "Baseline review (no language model). 10 test(s) fail after this change but pass before it. 5 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "shopcart/cart.py",
+    "line": 26,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_limit",
+    "body": "`tests.test_cart.CartTest.test_limit` passes on the base branch and fails with this change. Failure:   File \"/tmp/prpilot-run-a58df51134/shopcart/cart.py\", line 37, in add |     raise CartError(f\"at most {MAX_QTY_PER_ITEM} per item\") | shopcart.cart.CartError: at most 10 per item.",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_cart.CartTest.test_limit",
+    "source": "tests",
+    "anchor": {
+     "path": "shopcart/cart.py",
+     "line": 26
+    },
+    "score": 3.5,
+    "mergedFrom": 5
+   }
+  ],
+  "dropped": 4,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 158
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 151
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "sc-c2": {
+  "summary": "Baseline review (no language model). All tests pass (25 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 143
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-01": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "ratekit/bucket.py",
+    "line": 19,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_capacity_cap",
+    "body": "`tests.test_bucket.BucketTest.test_capacity_cap` passes on the base branch and fails with this change. Failure: AssertionError: True is not false | Ran 18 tests in 0.003s | FAILED (failures=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_bucket.BucketTest.test_capacity_cap",
+    "source": "tests",
+    "anchor": {
+     "path": "ratekit/bucket.py",
+     "line": 19
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 244
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 102
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-02": {
+  "summary": "Baseline review (no language model). All tests pass (18 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 126
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-03": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "ratekit/cache.py",
+    "line": 22,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_expires_exactly_at_ttl",
+    "body": "`tests.test_cache.CacheTest.test_expires_exactly_at_ttl` passes on the base branch and fails with this change. Failure: AssertionError: 1 is not None | Ran 18 tests in 0.002s | FAILED (failures=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_cache.CacheTest.test_expires_exactly_at_ttl",
+    "source": "tests",
+    "anchor": {
+     "path": "ratekit/cache.py",
+     "line": 22
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 147
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 121
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-05": {
+  "summary": "Baseline review (no language model). All tests pass (18 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 158
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-04": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "ratekit/cache.py",
+    "line": 34,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_lru_eviction_order",
+    "body": "`tests.test_cache.CacheTest.test_lru_eviction_order` passes on the base branch and fails with this change. Failure: AssertionError: 2 is not None | Ran 18 tests in 0.002s | FAILED (failures=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_cache.CacheTest.test_lru_eviction_order",
+    "source": "tests",
+    "anchor": {
+     "path": "ratekit/cache.py",
+     "line": 34
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 271
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 111
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-06": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "ratekit/retry.py",
+    "line": 34,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test test_gives_up",
+    "body": "`tests.test_retry.RetryTest.test_gives_up` passes on the base branch and fails with this change. Failure: IndexError: list index out of range | Ran 18 tests in 0.003s | FAILED (errors=1).",
+    "evidence": "run_tests head=FAIL base=PASS for tests.test_retry.RetryTest.test_gives_up",
+    "source": "tests",
+    "anchor": {
+     "path": "ratekit/retry.py",
+     "line": 34
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 153
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 169
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-08": {
+  "summary": "Baseline review (no language model). All tests pass (18 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 145
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-c1": {
+  "summary": "Baseline review (no language model). All tests pass (18 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 78
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-10": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 206
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 112
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-09": {
+  "summary": "Baseline review (no language model). All tests pass (18 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 144
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-c2": {
+  "summary": "Baseline review (no language model). All tests pass (19 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 110
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-02": {
+  "summary": "Baseline review (no language model). 1 test(s) fail after this change but pass before it. 1 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "src/tasks.ts",
+    "line": 73,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test list filters and sorts by priority",
+    "body": "`list filters and sorts by priority` passes on the base branch and fails with this change. Failure: Expected values to be strictly deep-equal:.",
+    "evidence": "run_tests head=FAIL base=PASS for list filters and sorts by priority",
+    "source": "tests",
+    "anchor": {
+     "path": "src/tasks.ts",
+     "line": 73
+    },
+    "score": 3.5,
+    "mergedFrom": 1
+   }
+  ],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 980
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1032
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-01": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "src/dates.ts",
+    "line": 10,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test addBusinessDays skips weekends",
+    "body": "`addBusinessDays skips weekends` passes on the base branch and fails with this change. Failure: Expected values to be strictly equal:.",
+    "evidence": "run_tests head=FAIL base=PASS for addBusinessDays skips weekends",
+    "source": "tests",
+    "anchor": {
+     "path": "src/dates.ts",
+     "line": 10
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1259
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1058
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-03": {
+  "summary": "Baseline review (no language model). 1 test(s) fail after this change but pass before it. 1 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "src/tasks.ts",
+    "line": 56,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test get returns a copy",
+    "body": "`get returns a copy` passes on the base branch and fails with this change. Failure: Expected values to be strictly deep-equal:.",
+    "evidence": "run_tests head=FAIL base=PASS for get returns a copy",
+    "source": "tests",
+    "anchor": {
+     "path": "src/tasks.ts",
+     "line": 56
+    },
+    "score": 3.5,
+    "mergedFrom": 1
+   }
+  ],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1173
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1179
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-04": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 996
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-05": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1019
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-06": {
+  "summary": "Baseline review (no language model). 1 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "src/notify.ts",
+    "line": 10,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test notifies assignees only",
+    "body": "`notifies assignees only` passes on the base branch and fails with this change. Failure: Expected values to be strictly equal:.",
+    "evidence": "run_tests head=FAIL base=PASS for notifies assignees only",
+    "source": "tests",
+    "anchor": {
+     "path": "src/notify.ts",
+     "line": 10
+    },
+    "score": 3.5,
+    "mergedFrom": 1
+   },
+   {
+    "path": "src/notify.ts",
+    "line": 10,
+    "severity": "medium",
+    "category": "concurrency",
+    "confidence": 0.65,
+    "title": "`forEach(async …)` does not wait for the callbacks",
+    "body": "forEach ignores returned promises, so the function returns before the work finishes and errors become unhandled rejections. Use `for…of` with await or `Promise.all(arr.map(…))`.",
+    "source": "rule:js-foreach-async",
+    "anchor": {
+     "path": "src/notify.ts",
+     "line": 10
+    },
+    "score": 1.9500000000000002,
+    "mergedFrom": 1
+   }
+  ],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1138
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1155
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-07": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1072
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-08": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1252
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-c1": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1033
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-09": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 1109
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-c2": {
+  "summary": "Baseline review (no language model). All tests pass (12 run). 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 1,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 987
+   },
+   {
+    "i": 2,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "tb-10": {
+  "summary": "Baseline review (no language model). 2 test(s) fail after this change but pass before it. 2 rule/test finding(s).",
+  "findings": [
+   {
+    "path": "src/tasks.ts",
+    "line": 48,
+    "severity": "high",
+    "category": "bug",
+    "confidence": 0.75,
+    "title": "Change breaks test create validates and defaults",
+    "body": "`create validates and defaults` passes on the base branch and fails with this change. Failure: Expected values to be strictly deep-equal:.",
+    "evidence": "run_tests head=FAIL base=PASS for create validates and defaults",
+    "source": "tests",
+    "anchor": {
+     "path": "src/tasks.ts",
+     "line": 48
+    },
+    "score": 3.5,
+    "mergedFrom": 2
+   }
+  ],
+  "dropped": 1,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 722
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 547
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ },
+ "rk-07": {
+  "summary": "Baseline review (no language model). Tests timed out. 0 rule/test finding(s).",
+  "findings": [],
+  "dropped": 0,
+  "usage": {
+   "steps": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "toolCalls": 0,
+   "testRuns": 2,
+   "limits": {
+    "maxSteps": 10,
+    "maxInputTokens": 250000,
+    "maxOutputTokens": 20000,
+    "maxCostUsd": 0.1,
+    "maxToolCalls": 24,
+    "maxTestRuns": 3
+   }
+  },
+  "trace": [
+   {
+    "i": 0,
+    "kind": "info",
+    "name": "diff",
+    "ms": 0
+   },
+   {
+    "i": 1,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 20012
+   },
+   {
+    "i": 2,
+    "kind": "tool",
+    "name": "run_tests",
+    "agent": "baseline",
+    "ms": 78
+   },
+   {
+    "i": 3,
+    "kind": "info",
+    "name": "ranked",
+    "ms": 0
+   }
+  ]
+ }
+}

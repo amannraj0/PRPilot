@@ -1,0 +1,14 @@
+{
+  "id": "rk-04",
+  "repo": "ratekit",
+  "title": "Add TTLCache.delete and stats()",
+  "body": "Ops dashboard shows hit rate.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/cache.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "popitem() with no argument removes the NEWEST entry, so the cache evicts what was just inserted instead of the least recently used.",
+    "line": 35
+  }
+}

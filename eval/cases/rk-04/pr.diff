@@ -1,0 +1,22 @@
+diff --git a/ratekit/cache.py b/ratekit/cache.py
+index 0e1423d..3ce60aa 100644
+--- a/ratekit/cache.py
++++ b/ratekit/cache.py
+@@ -31,8 +31,15 @@ class TTLCache:
+         if key in self._data:
+             self._data.move_to_end(key)
+         self._data[key] = (self.clock() + self.ttl, value)
+-        while len(self._data) > self.maxsize:
+-            self._data.popitem(last=False)
++        if len(self._data) > self.maxsize:
++            self._data.popitem()
++
++    def delete(self, key) -> bool:
++        return self._data.pop(key, None) is not None
++
++    def stats(self) -> dict:
++        total = self.hits + self.misses
++        return {"hits": self.hits, "misses": self.misses, "hit_rate": self.hits / total if total else 0.0}
+ 
+     def __len__(self) -> int:
+         return len(self._data)

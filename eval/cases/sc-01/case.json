@@ -1,0 +1,14 @@
+{
+  "id": "sc-01",
+  "repo": "shopcart",
+  "title": "Add a 15% bulk tier for orders above ₹10,000",
+  "body": "Marketing wants a new top tier. Also tidied the tier loop.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/pricing.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Orders exactly at a tier threshold (e.g. ₹2,000.00) no longer get the discount.",
+    "line": 15
+  }
+}

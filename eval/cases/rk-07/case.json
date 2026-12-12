@@ -1,0 +1,14 @@
+{
+  "id": "rk-07",
+  "repo": "ratekit",
+  "title": "Add has_more to Page",
+  "body": "Clients asked for an explicit flag.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/paginate.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Off by one: the last page still reports has_more and returns a cursor to an empty page.",
+    "line": 37
+  }
+}

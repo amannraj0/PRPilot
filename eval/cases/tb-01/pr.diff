@@ -1,0 +1,14 @@
+diff --git a/src/dates.ts b/src/dates.ts
+index a8f227b..4f1b9da 100644
+--- a/src/dates.ts
++++ b/src/dates.ts
+@@ -7,7 +7,8 @@ export function addBusinessDays(start: Date, days: number): Date {
+   while (added < days) {
+     d.setUTCDate(d.getUTCDate() + 1);
+     const wd = d.getUTCDay();
+-    if (wd !== 0 && wd !== 6) added++;
++    const weekend = wd === 0 || wd === 6;
++    if (!weekend || wd !== 6) added++;
+   }
+   return d;
+ }

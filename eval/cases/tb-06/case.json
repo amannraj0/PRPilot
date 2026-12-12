@@ -1,0 +1,14 @@
+{
+  "id": "tb-06",
+  "repo": "taskboard",
+  "title": "Send notifications in parallel",
+  "body": "Sequential sends were slow for big boards.",
+  "kind": "bug",
+  "bug": {
+    "file": "src/notify.ts",
+    "category": "concurrency",
+    "severity": "high",
+    "explain": "forEach does not await the async callbacks: the function returns 0 before any message is sent and errors become unhandled rejections.",
+    "line": 10
+  }
+}

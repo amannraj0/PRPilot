@@ -1,0 +1,8 @@
+{
+  "id": "tb-c1",
+  "repo": "taskboard",
+  "title": "Add TaskStore.count",
+  "body": "Badge counts in the sidebar.",
+  "kind": "clean",
+  "bug": null
+}

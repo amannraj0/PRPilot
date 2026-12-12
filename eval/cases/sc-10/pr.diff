@@ -1,0 +1,16 @@
+diff --git a/shopcart/cart.py b/shopcart/cart.py
+index fdb316e..478f6e8 100644
+--- a/shopcart/cart.py
++++ b/shopcart/cart.py
+@@ -21,9 +21,9 @@ class CartError(Exception):
+ 
+ 
+ class Cart:
+-    def __init__(self, catalog: Catalog):
++    def __init__(self, catalog: Catalog, items: dict = {}):
+         self.catalog = catalog
+-        self.items = {}
++        self.items = items
+ 
+     def add(self, sku: str, qty: int = 1) -> LineItem:
+         if qty <= 0:

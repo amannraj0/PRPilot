@@ -1,0 +1,15 @@
+diff --git a/shopcart/money.py b/shopcart/money.py
+index e3cd3a9..c8fa51c 100644
+--- a/shopcart/money.py
++++ b/shopcart/money.py
+@@ -8,9 +8,7 @@ def to_paise(rupees) -> int:
+ 
+ 
+ def format_inr(paise: int) -> str:
+-    sign = "-" if paise < 0 else ""
+-    paise = abs(paise)
+-    return f"{sign}₹{paise // 100:,}.{paise % 100:02d}"
++    return f"₹{paise // 100:,}.{paise % 100:02d}"
+ 
+ 
+ def percent_of(paise: int, percent) -> int:

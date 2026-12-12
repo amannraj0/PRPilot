@@ -1,0 +1,14 @@
+diff --git a/shopcart/coupons.py b/shopcart/coupons.py
+index 441cd23..da81410 100644
+--- a/shopcart/coupons.py
++++ b/shopcart/coupons.py
+@@ -37,7 +37,7 @@ class CouponBook:
+ 
+     def redeem(self, code: str, subtotal: int, today: date) -> int:
+         """Validate, record one use, and return the discount in paise."""
+-        c = self.validate(code, subtotal, today)
+-        key = c.code.upper()
++        key = code.strip().upper()
+         self._uses[key] = self._uses.get(key, 0) + 1
++        c = self.validate(code, subtotal, today)
+         return subtotal * c.percent // 100

@@ -1,0 +1,13 @@
+diff --git a/ratekit/cache.py b/ratekit/cache.py
+index 0e1423d..80f85a6 100644
+--- a/ratekit/cache.py
++++ b/ratekit/cache.py
+@@ -19,7 +19,7 @@ class TTLCache:
+             self.misses += 1
+             return default
+         expires, value = entry
+-        if self.clock() >= expires:
++        if self.clock() > expires:
+             del self._data[key]
+             self.misses += 1
+             return default

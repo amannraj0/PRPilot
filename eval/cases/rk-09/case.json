@@ -1,0 +1,14 @@
+{
+  "id": "rk-09",
+  "repo": "ratekit",
+  "title": "Faster path check in FileStore",
+  "body": "Avoid building the parents list for every write.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/storage.py",
+    "category": "security",
+    "severity": "high",
+    "explain": "Prefix check allows sibling directories: root /data/up accepts ../up-evil/x, escaping the store.",
+    "line": 17
+  }
+}

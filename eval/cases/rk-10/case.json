@@ -1,0 +1,14 @@
+{
+  "id": "rk-10",
+  "repo": "ratekit",
+  "title": "Collect all validation errors for a row",
+  "body": "Users want to see every problem with a line at once.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/csvimport.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Without continue, `age` is unbound (or stale from the previous row) after a parse error: NameError or a wrong row is imported.",
+    "line": 20
+  }
+}

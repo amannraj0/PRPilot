@@ -1,0 +1,17 @@
+{
+  "detect": true,
+  "head": {
+    "passed": false,
+    "counts": {
+      "ran": 25,
+      "failed": 0,
+      "errors": 1
+    }
+  },
+  "base": {
+    "passed": true,
+    "counts": {
+      "ran": 25
+    }
+  }
+}

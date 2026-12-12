@@ -1,0 +1,16 @@
+diff --git a/shopcart/inventory.py b/shopcart/inventory.py
+index c242f3b..f4af99a 100644
+--- a/shopcart/inventory.py
++++ b/shopcart/inventory.py
+@@ -25,6 +25,11 @@ class Inventory:
+             held = self._reserved.get(sku, 0)
+             self._reserved[sku] = max(0, held - qty)
+ 
++    def restock(self, sku: str, qty: int) -> None:
++        if qty <= 0:
++            raise ValueError("qty must be positive")
++        self._stock[sku] = self._stock.get(sku, 0) + qty
++
+     def commit(self, sku: str, qty: int) -> None:
+         """Turn a reservation into a sale."""
+         with self._lock:

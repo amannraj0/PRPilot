@@ -1,0 +1,14 @@
+{
+  "id": "sc-04",
+  "repo": "shopcart",
+  "title": "Add split_bill so friends can share an order",
+  "body": "Splits the quote total between n people.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/pricing.py",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "Shares do not add up to the total: the remainder of the division is dropped (use money.split_evenly).",
+    "line": 41
+  }
+}

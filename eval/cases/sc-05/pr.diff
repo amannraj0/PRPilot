@@ -1,0 +1,14 @@
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+index 03e2117..24dc00d 100644
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -28,8 +28,7 @@ def tax(cart: Cart, discount: int) -> int:
+     if subtotal == 0:
+         return 0
+     taxable = sum(i.total for i in cart.items.values() if cart.catalog.get(i.sku).taxable)
+-    # The discount is spread proportionally over taxable and non-taxable items.
+-    taxable_after = taxable - discount * taxable // subtotal
++    taxable_after = max(0, taxable - discount)
+     return percent_of(taxable_after, GST_RATE)
+ 
+ 

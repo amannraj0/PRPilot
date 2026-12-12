@@ -1,0 +1,14 @@
+{
+  "id": "sc-09",
+  "repo": "shopcart",
+  "title": "Add OrderStore.by_status for the admin dashboard",
+  "body": "Admins filter orders by status.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/orders.py",
+    "category": "security",
+    "severity": "critical",
+    "explain": "SQL injection: status is interpolated into the query instead of passed as a parameter.",
+    "line": 29
+  }
+}

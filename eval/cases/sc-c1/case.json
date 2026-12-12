@@ -1,0 +1,8 @@
+{
+  "id": "sc-c1",
+  "repo": "shopcart",
+  "title": "Add Catalog.by_category",
+  "body": "Category pages need products grouped.",
+  "kind": "clean",
+  "bug": null
+}

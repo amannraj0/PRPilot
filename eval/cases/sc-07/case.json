@@ -1,0 +1,14 @@
+{
+  "id": "sc-07",
+  "repo": "shopcart",
+  "title": "Normalise the coupon key once in redeem",
+  "body": "validate() and redeem() computed the usage key in slightly different ways; compute it up front.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/coupons.py",
+    "category": "bug",
+    "severity": "high",
+    "explain": "Uses are counted before validation, so failed attempts (too-low subtotal) burn the coupon's max_uses.",
+    "line": 41
+  }
+}

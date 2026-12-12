@@ -1,0 +1,14 @@
+{
+  "id": "sc-06",
+  "repo": "shopcart",
+  "title": "Trim and normalise coupon codes on add",
+  "body": "Support codes pasted with spaces; clarify the expiry check.",
+  "kind": "bug",
+  "bug": {
+    "file": "shopcart/coupons.py",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "Coupons are now rejected on their last valid day (expires is inclusive).",
+    "line": 30
+  }
+}

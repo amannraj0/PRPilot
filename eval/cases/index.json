@@ -1,0 +1,470 @@
+[
+  {
+    "id": "sc-01",
+    "repo": "shopcart",
+    "title": "Add a 15% bulk tier for orders above ₹10,000",
+    "body": "Marketing wants a new top tier. Also tidied the tier loop.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/pricing.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Orders exactly at a tier threshold (e.g. ₹2,000.00) no longer get the discount.",
+      "line": 15
+    }
+  },
+  {
+    "id": "sc-02",
+    "repo": "shopcart",
+    "title": "Add Cart.set_qty for the quantity stepper",
+    "body": "The new cart page has a +/- stepper, so we need to set an absolute quantity.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/cart.py",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "set_qty skips the MAX_QTY_PER_ITEM limit and accepts negative quantities (negative subtotal).",
+      "line": 59
+    }
+  },
+  {
+    "id": "sc-03",
+    "repo": "shopcart",
+    "title": "Simplify format_inr",
+    "body": "Removes the separate sign handling, the f-string already handles it.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/money.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Negative amounts (refunds) format wrongly: floor division and modulo of negatives give ₹-2.50 for -150.",
+      "line": 11
+    }
+  },
+  {
+    "id": "sc-04",
+    "repo": "shopcart",
+    "title": "Add split_bill so friends can share an order",
+    "body": "Splits the quote total between n people.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/pricing.py",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "Shares do not add up to the total: the remainder of the division is dropped (use money.split_evenly).",
+      "line": 41
+    }
+  },
+  {
+    "id": "sc-05",
+    "repo": "shopcart",
+    "title": "Simplify tax calculation",
+    "body": "The proportional discount maths was hard to read.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/pricing.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "The whole discount is now taken off the taxable part, so carts with non-taxable items are under-taxed.",
+      "line": 31
+    }
+  },
+  {
+    "id": "sc-06",
+    "repo": "shopcart",
+    "title": "Trim and normalise coupon codes on add",
+    "body": "Support codes pasted with spaces; clarify the expiry check.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/coupons.py",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "Coupons are now rejected on their last valid day (expires is inclusive).",
+      "line": 30
+    }
+  },
+  {
+    "id": "sc-07",
+    "repo": "shopcart",
+    "title": "Normalise the coupon key once in redeem",
+    "body": "validate() and redeem() computed the usage key in slightly different ways; compute it up front.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/coupons.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Uses are counted before validation, so failed attempts (too-low subtotal) burn the coupon's max_uses.",
+      "line": 41
+    }
+  },
+  {
+    "id": "sc-08",
+    "repo": "shopcart",
+    "title": "Add Inventory.restock for the warehouse sync job",
+    "body": "The nightly sync calls restock() from several worker threads.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/inventory.py",
+      "category": "concurrency",
+      "severity": "medium",
+      "explain": "restock updates stock without holding self._lock, racing with reserve/commit from other threads.",
+      "line": 31
+    }
+  },
+  {
+    "id": "sc-09",
+    "repo": "shopcart",
+    "title": "Add OrderStore.by_status for the admin dashboard",
+    "body": "Admins filter orders by status.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/orders.py",
+      "category": "security",
+      "severity": "critical",
+      "explain": "SQL injection: status is interpolated into the query instead of passed as a parameter.",
+      "line": 29
+    }
+  },
+  {
+    "id": "sc-10",
+    "repo": "shopcart",
+    "title": "Allow creating a cart with initial items",
+    "body": "Used by the 'buy again' button.",
+    "kind": "bug",
+    "bug": {
+      "file": "shopcart/cart.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Mutable default: every Cart created without items shares one dict, so carts leak items into each other.",
+      "line": 24
+    }
+  },
+  {
+    "id": "sc-c1",
+    "repo": "shopcart",
+    "title": "Add Catalog.by_category",
+    "body": "Category pages need products grouped.",
+    "kind": "clean",
+    "bug": null
+  },
+  {
+    "id": "sc-c2",
+    "repo": "shopcart",
+    "title": "Document pricing constants",
+    "body": "Docs only, plus a named constant for the GST label.",
+    "kind": "clean",
+    "bug": null
+  },
+  {
+    "id": "rk-01",
+    "repo": "ratekit",
+    "title": "Add TokenBucket.peek and simplify refill",
+    "body": "peek() lets the API return X-RateLimit-Remaining without consuming.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/bucket.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Refill no longer caps at capacity: after idling, a client can burst far beyond the limit.",
+      "line": 19
+    }
+  },
+  {
+    "id": "rk-02",
+    "repo": "ratekit",
+    "title": "Add retry_after_ms for the Retry-After header",
+    "body": "Gateways want milliseconds.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/bucket.py",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "Returns a negative wait when tokens are available (no clamp to 0), producing an invalid Retry-After.",
+      "line": 37
+    }
+  },
+  {
+    "id": "rk-03",
+    "repo": "ratekit",
+    "title": "Make cache expiry check clearer",
+    "body": "Readability only.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/cache.py",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "Entries are served one tick past their TTL; an entry read exactly at expiry is still returned.",
+      "line": 22
+    }
+  },
+  {
+    "id": "rk-04",
+    "repo": "ratekit",
+    "title": "Add TTLCache.delete and stats()",
+    "body": "Ops dashboard shows hit rate.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/cache.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "popitem() with no argument removes the NEWEST entry, so the cache evicts what was just inserted instead of the least recently used.",
+      "line": 35
+    }
+  },
+  {
+    "id": "rk-05",
+    "repo": "ratekit",
+    "title": "Add on_retry callback for logging",
+    "body": "So callers can log each failed attempt.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/retry.py",
+      "category": "error-handling",
+      "severity": "high",
+      "explain": "Catches every exception instead of retry_on, so non-retryable errors (e.g. ValueError) are retried and wrapped.",
+      "line": 32
+    }
+  },
+  {
+    "id": "rk-06",
+    "repo": "ratekit",
+    "title": "Simplify the retry loop",
+    "body": "Remove the special case for the last attempt.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/retry.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "delays has attempts-1 entries; on the final attempt delays[i] raises IndexError instead of RetryError.",
+      "line": 34
+    }
+  },
+  {
+    "id": "rk-07",
+    "repo": "ratekit",
+    "title": "Add has_more to Page",
+    "body": "Clients asked for an explicit flag.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/paginate.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Off by one: the last page still reports has_more and returns a cursor to an empty page.",
+      "line": 37
+    }
+  },
+  {
+    "id": "rk-08",
+    "repo": "ratekit",
+    "title": "Accept legacy numeric cursors",
+    "body": "Old mobile clients send ?cursor=40.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/paginate.py",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "Legacy path skips the negative-offset check, so cursor=-5 returns items from the end of the list.",
+      "line": 21
+    }
+  },
+  {
+    "id": "rk-09",
+    "repo": "ratekit",
+    "title": "Faster path check in FileStore",
+    "body": "Avoid building the parents list for every write.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/storage.py",
+      "category": "security",
+      "severity": "high",
+      "explain": "Prefix check allows sibling directories: root /data/up accepts ../up-evil/x, escaping the store.",
+      "line": 17
+    }
+  },
+  {
+    "id": "rk-10",
+    "repo": "ratekit",
+    "title": "Collect all validation errors for a row",
+    "body": "Users want to see every problem with a line at once.",
+    "kind": "bug",
+    "bug": {
+      "file": "ratekit/csvimport.py",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Without continue, `age` is unbound (or stale from the previous row) after a parse error: NameError or a wrong row is imported.",
+      "line": 20
+    }
+  },
+  {
+    "id": "rk-c1",
+    "repo": "ratekit",
+    "title": "Add jitter option to retry",
+    "body": "Spread retries from many clients.",
+    "kind": "clean",
+    "bug": null
+  },
+  {
+    "id": "rk-c2",
+    "repo": "ratekit",
+    "title": "Add FileStore.exists",
+    "body": "Needed by the upload dedupe check.",
+    "kind": "clean",
+    "bug": null
+  },
+  {
+    "id": "tb-01",
+    "repo": "taskboard",
+    "title": "Readability: early-continue in addBusinessDays",
+    "body": "No behaviour change intended.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/dates.ts",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Sundays are now counted as business days (`!weekend || wd !== 6` is true for wd=0).",
+      "line": 11
+    }
+  },
+  {
+    "id": "tb-02",
+    "repo": "taskboard",
+    "title": "Sort tasks by due date first",
+    "body": "PMs want the board ordered by deadline.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/tasks.ts",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "Comparator never returns 0 and mishandles tasks without a due date (undefined compares false), so order is inconsistent and the priority tiebreak never runs.",
+      "line": 73
+    }
+  },
+  {
+    "id": "tb-03",
+    "repo": "taskboard",
+    "title": "Avoid copying in TaskStore.get",
+    "body": "Profiling showed copies in a hot path.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/tasks.ts",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Returns the internal object, so callers can mutate store state (status, tags) without validation.",
+      "line": 56
+    }
+  },
+  {
+    "id": "tb-04",
+    "repo": "taskboard",
+    "title": "Simplify canEdit",
+    "body": "Fewer branches.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/permissions.ts",
+      "category": "security",
+      "severity": "high",
+      "explain": "Members can now edit tasks assigned to other people (authorization bypass).",
+      "line": 13
+    }
+  },
+  {
+    "id": "tb-05",
+    "repo": "taskboard",
+    "title": "Allow priority 0 for 'someday' tasks",
+    "body": "Product asked for a lowest-urgency bucket.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/tasks.ts",
+      "category": "bug",
+      "severity": "high",
+      "explain": "`||` treats 0 as missing, so the new priority 0 is silently stored as 3.",
+      "line": 39
+    }
+  },
+  {
+    "id": "tb-06",
+    "repo": "taskboard",
+    "title": "Send notifications in parallel",
+    "body": "Sequential sends were slow for big boards.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/notify.ts",
+      "category": "concurrency",
+      "severity": "high",
+      "explain": "forEach does not await the async callbacks: the function returns 0 before any message is sent and errors become unhandled rejections.",
+      "line": 10
+    }
+  },
+  {
+    "id": "tb-07",
+    "repo": "taskboard",
+    "title": "Make withTimeout cancellable",
+    "body": "Pass an AbortSignal through.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/notify.ts",
+      "category": "performance",
+      "severity": "medium",
+      "explain": "The timer is never cleared: every call keeps a pending timer (and the process alive) for the full timeout even after p resolves.",
+      "line": 21
+    }
+  },
+  {
+    "id": "tb-08",
+    "repo": "taskboard",
+    "title": "Add token refresh endpoint helper",
+    "body": "Mobile clients refresh tokens before expiry.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/token.ts",
+      "category": "security",
+      "severity": "critical",
+      "explain": "refresh() decodes the payload without verifying the signature or expiry, so anyone can mint a valid token for any user.",
+      "line": 19
+    }
+  },
+  {
+    "id": "tb-09",
+    "repo": "taskboard",
+    "title": "Add median cycle time to stats",
+    "body": "Shows on the team dashboard.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/stats.ts",
+      "category": "bug",
+      "severity": "high",
+      "explain": "Array.sort() without a comparator sorts numbers as strings ([10, 9, 2] -> [10, 2, 9]) and mutates the caller's array.",
+      "line": 11
+    }
+  },
+  {
+    "id": "tb-10",
+    "repo": "taskboard",
+    "title": "Preserve tag case for display",
+    "body": "Users want to see tags as they typed them.",
+    "kind": "bug",
+    "bug": {
+      "file": "src/tasks.ts",
+      "category": "bug",
+      "severity": "medium",
+      "explain": "list() still filters with filter.tag.toLowerCase(), so tasks tagged 'Bug' no longer match any tag filter.",
+      "line": 48
+    }
+  },
+  {
+    "id": "tb-c1",
+    "repo": "taskboard",
+    "title": "Add TaskStore.count",
+    "body": "Badge counts in the sidebar.",
+    "kind": "clean",
+    "bug": null
+  },
+  {
+    "id": "tb-c2",
+    "repo": "taskboard",
+    "title": "Add byPriority to stats",
+    "body": "Chart of open work by priority.",
+    "kind": "clean",
+    "bug": null
+  }
+]

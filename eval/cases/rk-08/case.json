@@ -1,0 +1,14 @@
+{
+  "id": "rk-08",
+  "repo": "ratekit",
+  "title": "Accept legacy numeric cursors",
+  "body": "Old mobile clients send ?cursor=40.",
+  "kind": "bug",
+  "bug": {
+    "file": "ratekit/paginate.py",
+    "category": "bug",
+    "severity": "medium",
+    "explain": "Legacy path skips the negative-offset check, so cursor=-5 returns items from the end of the list.",
+    "line": 21
+  }
+}
