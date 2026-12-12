@@ -37,7 +37,8 @@ const json = (status: number, data: unknown, headers: Record<string, string> = {
 
 function baseUrl(req: Req): string {
   if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/$/, "");
-  const host = req.headers["x-forwarded-host"] ?? req.headers.host ?? "localhost:8787";
+  const raw = req.headers["x-forwarded-host"] ?? req.headers.host ?? "localhost:8787";
+  const host = /^[A-Za-z0-9.-]+(:\d{1,5})?$/.test(raw) ? raw : "localhost:8787";
   const proto = req.headers["x-forwarded-proto"] ?? (host.startsWith("localhost") ? "http" : "https");
   return `${proto}://${host}`;
 }
@@ -151,8 +152,10 @@ export async function handle(req: Req): Promise<Res> {
       if (await store.appInfo()) return json(409, { error: "A GitHub App is already configured for this deployment." });
       const state = crypto.randomBytes(16).toString("hex");
       const base = baseUrl(req);
-      const name = req.query.get("name")?.slice(0, 34) || "PR Pilot";
-      const owner = req.query.get("org");
+      // Allow-list every request-supplied value that is echoed into the manifest.
+      const name = (req.query.get("name") ?? "").replace(/[^A-Za-z0-9 ._-]/g, "").slice(0, 34).trim() || "PR Pilot";
+      const org = (req.query.get("org") ?? "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 39);
+      const owner = org || null;
       const postUrl = owner ? `https://github.com/organizations/${encodeURIComponent(owner)}/settings/apps/new?state=${state}` : `https://github.com/settings/apps/new?state=${state}`;
       return json(200, { manifest: appManifest(base, name), postUrl, state }, { "set-cookie": `prpilot_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=900` });
     }
