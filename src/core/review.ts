@@ -13,7 +13,7 @@ import { ToolRunner, ALL_TOOLS, READ_ONLY_TOOLS } from "./tools.ts";
 import { Budget, BudgetLimits, DEFAULT_BUDGET } from "./budget.ts";
 import { Tracer, TraceStep } from "./trace.ts";
 import { runAgentLoop } from "./agent.ts";
-import { dedupeAndRank, Finding, RankedFinding, ReviewOutput, DEFAULT_RANK } from "./findings.ts";
+import { dedupeAndRank, Finding, RankedFinding, ReviewOutput, DEFAULT_RANK, simplifySchema } from "./findings.ts";
 import { PRInfo, plannerSystem, reviewerSystem, reviewerUser } from "./prompts.ts";
 import { baselineReview } from "./baseline.ts";
 import { LearnedMemory, RepoConfig, EMPTY_MEMORY, loadRepoConfig } from "./memory.ts";
@@ -65,7 +65,7 @@ type Plan = z.infer<typeof PlanSchema>;
 const PLAN_SPEC = {
   name: "submit_plan",
   description: "Submit the review plan: 1-3 focused checks.",
-  parameters: (() => { const j = z.toJSONSchema(PlanSchema, { target: "draft-7" }) as Record<string, unknown>; delete j.$schema; return j; })(),
+  parameters: simplifySchema(z.toJSONSchema(PlanSchema, { target: "draft-7" })) as Record<string, unknown>,
 };
 
 function lineReader(ws: Workspace) {

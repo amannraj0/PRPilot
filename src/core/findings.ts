@@ -34,11 +34,26 @@ export const ReviewSchema = z.object({
 });
 export type ReviewOutput = z.infer<typeof ReviewSchema>;
 
+const DROP = new Set(["$schema", "minLength", "maxLength", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "minItems", "maxItems", "pattern", "format", "additionalProperties"]);
+
+/**
+ * Some providers (Gemini) reject schemas with many numeric/length bounds.
+ * The model gets the structural schema; the full rules are still enforced by
+ * zod when the answer comes back, and violations are returned for repair.
+ */
+export function simplifySchema(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(simplifySchema);
+  if (v && typeof v === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) if (!DROP.has(k)) out[k] = simplifySchema(x);
+    return out;
+  }
+  return v;
+}
+
 /** JSON schema handed to the model as the parameters of submit_review. */
 export function reviewJsonSchema(): Record<string, unknown> {
-  const js = z.toJSONSchema(ReviewSchema, { target: "draft-7" }) as Record<string, unknown>;
-  delete js.$schema;
-  return js;
+  return simplifySchema(z.toJSONSchema(ReviewSchema, { target: "draft-7" })) as Record<string, unknown>;
 }
 
 export interface RankedFinding extends Finding {
