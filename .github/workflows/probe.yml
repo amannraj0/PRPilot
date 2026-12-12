@@ -7,16 +7,22 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: GitHub Models tool calling
+      - name: GitHub Models
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BODY='{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Use the add tool to add 2 and 3."}],"tools":[{"type":"function","function":{"name":"add","description":"Add two numbers","parameters":{"type":"object","properties":{"a":{"type":"number"},"b":{"type":"number"}},"required":["a","b"]}}}]}'
-          echo "=== A models.github.ai with headers"
-          curl -sS -i https://models.github.ai/inference/chat/completions \
-            -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -d "$BODY" | head -c 2500; echo
-          echo "=== B azure endpoint"
-          curl -sS -i https://models.inference.ai.azure.com/chat/completions \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
-            -d "${BODY/openai\/gpt-4.1-mini/gpt-4.1-mini}" | head -c 2500; echo
+          cat > p.mjs <<'JS'
+          const H = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", Accept: "application/vnd.github+json" };
+          for (const v of ["2026-03-10", "2022-11-28"]) {
+            const c = await fetch("https://models.github.ai/catalog/models", { headers: { ...H, "X-GitHub-Api-Version": v } });
+            const ct = await c.text();
+            console.log("catalog", v, c.status, c.headers.get("content-type"), ct.slice(0, 300));
+            const body = { model: "openai/gpt-4.1-mini", messages: [{ role: "user", content: "Use the add tool to add 2 and 3." }],
+              tools: [{ type: "function", function: { name: "add", description: "Add", parameters: { type: "object", properties: { a: { type: "number" }, b: { type: "number" } }, required: ["a", "b"] } } }] };
+            const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { ...H, "X-GitHub-Api-Version": v }, body: JSON.stringify(body) });
+            const t = await r.text();
+            console.log("infer", v, r.status, r.headers.get("content-type"), [...r.headers].filter(([k]) => /rate|limit/i.test(k)).map(x => x.join("=")).join(" "));
+            console.log(t.slice(0, 900));
+          }
+          JS
+          node p.mjs
