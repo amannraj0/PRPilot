@@ -105,7 +105,7 @@ export function Architecture() {
               </li>
             ))}
           </ol>
-          <div className="relative rounded-2xl border border-rule bg-[#0b1423]/80 p-4 dot-grid">
+          <div className="relative order-first rounded-2xl border border-rule bg-[#0b1423]/80 p-4 dot-grid lg:order-none">
             <Diagram step={step} />
             <div className="mt-2 flex items-center justify-between px-2 text-[12px] text-faint">
               <span>step {step + 1} of {STEPS.length}</span>
