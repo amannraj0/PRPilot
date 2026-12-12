@@ -115,6 +115,6 @@ export class OpenAICompatLLM implements LLM {
         finishReason: choice.finish_reason ?? "stop",
       } satisfies ChatResponse;
     };
-    return withRetry(call, this.cfg.maxRetries ?? 5, this.provider);
+    return withRetry(call, this.cfg.maxRetries ?? 7, this.provider);
   }
 }

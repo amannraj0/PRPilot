@@ -38,7 +38,7 @@ jobs:
         env:
           PRPILOT_SANDBOX: docker
           PRPILOT_TEST_TIMEOUT: "45"
-          PRPILOT_RPM: ${{ vars.PRPILOT_RPM || '12' }}
+          PRPILOT_RPM: ${{ vars.PRPILOT_RPM || '8' }}
           PRPILOT_MODEL: ${{ inputs.model || vars.PRPILOT_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
