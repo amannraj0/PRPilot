@@ -72,10 +72,12 @@ async function webhook(req: Req): Promise<Res> {
   let payload: any;
   try { payload = JSON.parse(req.body); } catch { return json(400, { error: "invalid JSON" }); }
   const routed = routeEvent(event, payload, creds.slug ? `${creds.slug}[bot]` : undefined);
-  if (routed.action === "ignore") return json(200, { ok: true, ignored: routed.reason });
+  // Responses never echo request-controlled values; the reason goes to the logs instead.
+  if (routed.action === "ignore") { console.log(`[webhook] ignored: ${routed.reason}`); return json(200, { ok: true, ignored: true }); }
   if (routed.action === "installation") {
     if (hasDatabase()) await store.upsertInstallation(routed.installationId, routed.account, routed.accountType, routed.repos, !/deleted|suspend/.test(routed.event));
-    return json(200, { ok: true, installation: routed.event });
+    console.log(`[webhook] ${routed.event} for installation ${routed.installationId}`);
+    return json(200, { ok: true, installation: true });
   }
   const q = await getQueue();
   const job = routed.job;
@@ -168,6 +170,6 @@ export async function handle(req: Req): Promise<Res> {
     return json(404, { error: "not found" });
   } catch (e) {
     console.error(e);
-    return json(500, { error: (e as Error).message });
+    return json(500, { error: "internal error" });
   }
 }
