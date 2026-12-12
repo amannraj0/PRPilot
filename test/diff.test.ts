@@ -64,3 +64,13 @@ describe("parseUnifiedDiff", () => {
     expect([...addedLines(f[1])]).toEqual([1]);
   });
 });
+
+describe("reviewableFiles", () => {
+  it("skips lockfiles and build output and orders by size", async () => {
+    const { reviewableFiles } = await import("../src/core/diff.ts");
+    const mk = (path: string, n: number) => ({ path, oldPath: path, newPath: path, status: "modified" as const, binary: false, hunks: [], additions: n, deletions: 0 });
+    const r = reviewableFiles([mk("package-lock.json", 900), mk("src/a.ts", 3), mk("dist/app.min.js", 50), mk("src/b.ts", 40)]);
+    expect(r.files.map((f) => f.path)).toEqual(["src/b.ts", "src/a.ts"]);
+    expect(r.skipped).toEqual(["package-lock.json", "dist/app.min.js"]);
+  });
+});

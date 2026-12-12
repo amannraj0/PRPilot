@@ -225,3 +225,21 @@ export function renderDiffForModel(files: DiffFile[], opts: { maxChars?: number;
   if (s.length > maxChars) s = s.slice(0, maxChars) + `\n… [diff truncated at ${maxChars} chars; use get_diff with a path to see one file]`;
   return s;
 }
+
+/** Lockfiles, build output and other files nobody reviews by hand. */
+const GENERATED = [/(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|Cargo\.lock|go\.sum|composer\.lock|Gemfile\.lock|uv\.lock)$/, /\.min\.(js|css)$/, /\.map$/, /(^|\/)(dist|build|vendor|node_modules|__generated__|\.next)\//, /\.(snap|svg|png|jpe?g|gif|ico|pdf|woff2?)$/];
+
+export function isGenerated(path: string): boolean {
+  return GENERATED.some((re) => re.test(path));
+}
+
+/**
+ * Files the agent should review: generated files dropped, the rest ordered
+ * by how much changed, so a large PR spends its budget on the biggest changes.
+ */
+export function reviewableFiles(files: DiffFile[], maxFiles = 40): { files: DiffFile[]; skipped: string[] } {
+  const keep = files.filter((f) => !f.binary && !isGenerated(f.path));
+  const skipped = files.filter((f) => !keep.includes(f)).map((f) => f.path);
+  keep.sort((a, b) => b.additions + b.deletions - (a.additions + a.deletions));
+  return { files: keep.slice(0, maxFiles), skipped: [...skipped, ...keep.slice(maxFiles).map((f) => f.path)] };
+}

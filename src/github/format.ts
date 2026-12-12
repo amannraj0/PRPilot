@@ -54,7 +54,7 @@ export function summaryBody(r: ReviewResult, outside: RankedFinding[], dashboard
     "",
     r.complete === false ? "PR Pilot could not complete this review." : r.summary,
     "",
-    r.findings.length ? `**Findings:** ${sev}` : r.complete === false ? `⚠️ **This review did not finish** (${shortReason(r.summary)}), so a lack of comments does not mean the change is correct. Comment \`@prpilot review\` to try again.` : "**No issues found.** ✅",
+    r.findings.length ? `**Findings:** ${sev}` : r.repeated ? `**No new issues.** ${r.repeated} earlier comment${r.repeated === 1 ? "" : "s"} on this PR still appl${r.repeated === 1 ? "ies" : "y"}.` : r.complete === false ? `⚠️ **This review did not finish** (${shortReason(r.summary)}), so a lack of comments does not mean the change is correct. Comment \`@prpilot review\` to try again.` : "**No issues found.** ✅",
   ];
   if (outside.length) {
     lines.push("", "**Outside the diff:**");

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getJson, type AppInfo, type Health } from "../lib/api";
-import { Button, Spinner } from "../components/ui";
+import { Button, PageHeader, Spinner } from "../components/ui";
 import { REPO_URL } from "../components/Shell";
 
 function Status({ ok, children }: { ok: boolean | null; children: React.ReactNode }) {
@@ -38,9 +38,9 @@ export function Setup() {
 
   const dbOk = health ? health.database === true : null;
   return (
-    <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
-      <h1 className="display text-[40px] sm:text-[52px]">Install PR Pilot</h1>
-      <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-mist">If this deployment already has its GitHub App, just install it on your repositories. If you are running your own copy, the checklist below walks you through creating the App in one click.</p>
+    <>
+    <PageHeader title="Install PR Pilot">Add the app to your repositories and every new pull request gets a review. Running your own copy? The checklist below creates your GitHub App in one click.</PageHeader>
+    <div className="mx-auto max-w-4xl px-5 pb-14 sm:px-8">
 
       {app?.installUrl && (
         <div className="mt-8 rounded-xl border border-signal/50 bg-signal/5 p-6">
@@ -88,5 +88,6 @@ export function Setup() {
       </ol>
       <p className="mt-4 text-[14px] text-mist">Prefer one machine? <code className="font-mono text-[13px]">docker compose up</code> runs the API, Postgres, Redis and the worker together. Details are in the README.</p>
     </div>
+    </>
   );
 }

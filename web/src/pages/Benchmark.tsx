@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useEval } from "../lib/api";
 import { MODE_LABEL, pct, secs, usd } from "../lib/format";
 import { CaseMatrix, CatchChart } from "../components/Charts";
-import { Spinner } from "../components/ui";
+import { PageHeader, Spinner } from "../components/ui";
 import { REPO_URL } from "../components/Shell";
 
 export function Benchmark() {
@@ -13,11 +13,11 @@ export function Benchmark() {
   const { runs, cases } = data;
   const c = pick ? cases.find((x) => x.id === pick) : null;
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-      <h1 className="display max-w-3xl text-[40px] sm:text-[52px]">The benchmark</h1>
-      <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-mist">
+    <>
+    <PageHeader title="The benchmark">
         36 pull requests against three small but real projects: a checkout library and a rate-limiting toolkit in Python, and a task tracker in TypeScript. Each project has its own test suite. 30 PRs hide exactly one bug; 6 are correct. Every reviewer runs on the same PRs with the same sandbox, and is scored automatically.
-      </p>
+    </PageHeader>
+    <div className="mx-auto max-w-6xl px-5 pb-14 sm:px-8">
 
       <div className="mt-10 overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-[14px]">
@@ -82,5 +82,6 @@ GEMINI_API_KEY=… npm run eval -- --mode planner # planner + reviewers`}</pre>
         <p className="mt-3">The Eval workflow in GitHub Actions runs all three with the Docker sandbox and commits the results that this page shows.</p>
       </div>
     </div>
+    </>
   );
 }

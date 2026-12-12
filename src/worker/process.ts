@@ -12,7 +12,7 @@ import { git, Workspace } from "../core/workspace.ts";
 import { reviewPullRequest, ReviewResult } from "../core/review.ts";
 import { createSandbox } from "../core/sandbox.ts";
 import { createLLM } from "../core/llm/index.ts";
-import { loadAppCredentials, saveReview, setReviewUrl, PgMemoryStore } from "../store/store.ts";
+import { loadAppCredentials, saveReview, setReviewUrl, PgMemoryStore, postedFindings } from "../store/store.ts";
 import { hasDatabase } from "../store/db.ts";
 import { EMPTY_MEMORY, FileMemoryStore, MemoryStore } from "../core/memory.ts";
 import type { Job } from "../queue/queue.ts";
@@ -89,7 +89,8 @@ export async function processReview(job: ReviewJob): Promise<{ reviewId?: number
     const memory = await memoryStore().load(full).catch(() => EMPTY_MEMORY);
     const sandbox = await createSandbox(undefined);
     const llm = job.mode === "baseline" ? null : createLLM();
-    const r = await reviewPullRequest({ ws, pr: { repo: full, number: job.number, title: job.title, body: job.body, author: job.author }, llm, sandbox, mode: job.mode, memory });
+    const alreadyPosted = hasDatabase() ? await postedFindings(full, job.number).catch(() => []) : [];
+    const r = await reviewPullRequest({ ws, pr: { repo: full, number: job.number, title: job.title, body: job.body, author: job.author }, llm, sandbox, mode: job.mode, memory, alreadyPosted });
     log(`done: ${r.findings.length} findings, ${r.usage.steps} steps, $${r.usage.costUsd.toFixed(4)}, ${r.sandbox} sandbox`);
 
     let reviewId: number | undefined;

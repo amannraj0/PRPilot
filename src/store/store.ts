@@ -158,3 +158,27 @@ export async function listMemory(repo?: string): Promise<{ repo: string; kind: s
     : await p.query(`SELECT repo, kind, text, added_by, created_at FROM memory ORDER BY id DESC LIMIT 100`);
   return r.rows;
 }
+
+export async function postedFindings(repo: string, pr: number): Promise<{ path: string; title: string }[]> {
+  const p = await db();
+  const r = await p.query(`SELECT f->>'path' AS path, f->>'title' AS title FROM reviews, jsonb_array_elements(findings) f WHERE repo = $1 AND pr_number = $2 AND status = 'done'`, [repo, pr]);
+  return r.rows;
+}
+
+/** Prometheus text format for scraping. */
+export async function metricsText(): Promise<string> {
+  const s = await stats();
+  const p = await db();
+  const m = await p.query(`SELECT mode, count(*)::int AS n, coalesce(avg(duration_ms),0) AS ms FROM reviews GROUP BY mode`);
+  const lines = [
+    "# HELP prpilot_reviews_total Reviews completed.", "# TYPE prpilot_reviews_total counter", `prpilot_reviews_total ${s.reviews}`,
+    "# HELP prpilot_findings_total Findings posted.", "# TYPE prpilot_findings_total counter", `prpilot_findings_total ${s.findings}`,
+    "# HELP prpilot_model_cost_usd_total Model spend.", "# TYPE prpilot_model_cost_usd_total counter", `prpilot_model_cost_usd_total ${s.costUsd.toFixed(6)}`,
+    "# HELP prpilot_installations Active installations.", "# TYPE prpilot_installations gauge", `prpilot_installations ${s.installations}`,
+    "# HELP prpilot_jobs Jobs by status.", "# TYPE prpilot_jobs gauge",
+    ...Object.entries(s.queue).map(([k, v]) => `prpilot_jobs{status="${k}"} ${v}`),
+    "# HELP prpilot_review_duration_ms_avg Mean review time by mode.", "# TYPE prpilot_review_duration_ms_avg gauge",
+    ...m.rows.map((r) => `prpilot_review_duration_ms_avg{mode="${r.mode}"} ${Math.round(Number(r.ms))}`),
+  ];
+  return lines.join("\n") + "\n";
+}

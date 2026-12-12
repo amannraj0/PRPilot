@@ -69,3 +69,17 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
     </div>
   );
 }
+
+/** Title band for inner pages, with the same aurora as the home hero. */
+export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="relative overflow-hidden border-b border-rule/50">
+      <div className="aurora opacity-70" aria-hidden="true"><span /><span /><span /></div>
+      <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:px-8">
+        <h1 className="display text-[44px] sm:text-[64px]">{title}</h1>
+        {children && <div className="mt-5 max-w-2xl text-[17px] leading-relaxed text-mist">{children}</div>}
+      </div>
+    </div>
+  );
+}

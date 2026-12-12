@@ -1,4 +1,5 @@
 import { StrictMode } from "react";
+import { MotionConfig } from "motion/react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import { RouterProvider, useRouter } from "./lib/router";
@@ -24,8 +25,10 @@ function Routes() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider>
-      <Routes />
-    </RouterProvider>
+    <MotionConfig reducedMotion="user">
+      <RouterProvider>
+        <Routes />
+      </RouterProvider>
+    </MotionConfig>
   </StrictMode>,
 );

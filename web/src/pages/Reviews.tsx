@@ -2,7 +2,7 @@ import { useReviews } from "../lib/api";
 import type { Review } from "../lib/types";
 import { Link } from "../lib/router";
 import { ago, MODE_LABEL, usd } from "../lib/format";
-import { Empty, Severity, Spinner } from "../components/ui";
+import { Empty, PageHeader, Severity, Spinner } from "../components/ui";
 
 function Row({ r }: { r: Review }) {
   const worst = ["critical", "high", "medium", "low", "nit"].find((s) => r.findings.some((f) => f.severity === s));
@@ -29,9 +29,9 @@ function Row({ r }: { r: Review }) {
 export function Reviews() {
   const { data, loading, error } = useReviews();
   return (
-    <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
-      <h1 className="display text-[40px] sm:text-[52px]">Reviews</h1>
-      <p className="mt-4 max-w-2xl text-[16.5px] text-mist">Every review PR Pilot posts is recorded with its findings, test runs, cost and a step-by-step trace. Open one to see exactly what the agent looked at and why it said what it said.</p>
+    <>
+    <PageHeader title="Reviews">Every review PR Pilot posts is recorded with its findings, test runs, cost and a step-by-step trace. Open one to see exactly what the agent looked at and why it said what it said.</PageHeader>
+    <div className="mx-auto max-w-6xl px-5 pb-14 sm:px-8">
       {loading && <div className="mt-10"><Spinner /></div>}
       {error && <p className="mt-10 text-del">{error}</p>}
       {data && (
@@ -46,5 +46,6 @@ export function Reviews() {
         </>
       )}
     </div>
+    </>
   );
 }

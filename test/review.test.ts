@@ -41,3 +41,19 @@ describe("end-to-end review on a benchmark PR", () => {
     }
   }, 60_000);
 });
+
+describe("re-review after a push", () => {
+  it("does not repost a finding already on the PR", async () => {
+    const [c] = await loadCases(["sc-09"]);
+    const m = await materialise(c);
+    try {
+      const f = { path: "shopcart/orders.py", line: c.bug!.line, severity: "critical", category: "security", title: "SQL injection in by_status", body: "status is interpolated into SQL", confidence: 0.95 };
+      const llm = new ScriptedLLM([{ toolCalls: [call("submit_review", { summary: "s", findings: [f] })] }]);
+      const r = await reviewPullRequest({ ws: new Workspace(m.dir, m.base, m.head), pr: { repo: "x", title: c.title }, llm, sandbox: new ProcessSandbox(), mode: "single", alreadyPosted: [{ path: f.path, title: "SQL Injection in by_status" }] });
+      expect(r.findings).toHaveLength(0);
+      expect(r.trace.some((s) => s.name === "already-posted")).toBe(true);
+    } finally {
+      await m.cleanup();
+    }
+  });
+});

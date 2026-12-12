@@ -6,14 +6,14 @@
  *        ─▶ dedupe + rank (+ repo memory suppressions) ─▶ ReviewResult
  */
 import { z } from "zod";
-import { parseUnifiedDiff, renderDiffForModel, diffStats, DiffFile } from "./diff.ts";
+import { parseUnifiedDiff, renderDiffForModel, diffStats, DiffFile, reviewableFiles } from "./diff.ts";
 import { Workspace } from "./workspace.ts";
 import { Sandbox, detectTestPlan, TestPlan, TestSummary } from "./sandbox.ts";
 import { ToolRunner, ALL_TOOLS, READ_ONLY_TOOLS } from "./tools.ts";
 import { Budget, BudgetLimits, DEFAULT_BUDGET } from "./budget.ts";
 import { Tracer, TraceStep } from "./trace.ts";
 import { runAgentLoop } from "./agent.ts";
-import { dedupeAndRank, Finding, RankedFinding, ReviewOutput, DEFAULT_RANK, simplifySchema } from "./findings.ts";
+import { dedupeAndRank, Finding, RankedFinding, ReviewOutput, DEFAULT_RANK, simplifySchema, normaliseTitle } from "./findings.ts";
 import { PRInfo, plannerSystem, reviewerSystem, reviewerUser } from "./prompts.ts";
 import { baselineReview } from "./baseline.ts";
 import { LearnedMemory, RepoConfig, EMPTY_MEMORY, loadRepoConfig } from "./memory.ts";
@@ -34,6 +34,8 @@ export interface ReviewRequest {
   tracer?: Tracer;
   /** Skip running tests entirely (e.g. a repo with no suite). */
   runTests?: boolean;
+  /** Findings already posted on this PR by earlier reviews: not posted again. */
+  alreadyPosted?: { path: string; title: string }[];
 }
 
 export interface ReviewResult {
@@ -53,6 +55,8 @@ export interface ReviewResult {
   sandbox: string;
   /** False when the model failed before submitting: the result must not be read as "no issues". */
   complete: boolean;
+  /** Findings that were already posted on this PR by an earlier review. */
+  repeated?: number;
 }
 
 const PlanSchema = z.object({
@@ -94,9 +98,10 @@ export async function reviewPullRequest(req: ReviewRequest): Promise<ReviewResul
   }
 
   const rawDiff = await req.ws.diff();
-  const files: DiffFile[] = parseUnifiedDiff(rawDiff);
+  const all: DiffFile[] = parseUnifiedDiff(rawDiff);
+  const { files, skipped } = reviewableFiles(all);
   const stats = diffStats(files);
-  tracer.info("diff", { ...stats, paths: files.map((f) => f.path) });
+  tracer.info("diff", { ...stats, paths: files.map((f) => f.path), skipped });
 
   const plan: TestPlan = await detectTestPlan(req.ws.root, { command: config.test_command, image: config.image });
   const runTests = req.runTests ?? plan.language !== "unknown";
@@ -162,6 +167,18 @@ export async function reviewPullRequest(req: ReviewRequest): Promise<ReviewResul
   }
 
   const suppressed = memory.suppressed.map((s) => s.key);
+  // A push to an open PR re-runs the review; don't repeat what is already on the PR.
+  const posted = new Set((req.alreadyPosted ?? []).map((p) => `${p.path}|${normaliseTitle(p.title)}`));
+  let repeated = 0;
+  if (posted.size) {
+    const before = raw.length;
+    raw = raw.filter((f) => {
+      const dup = posted.has(`${f.path}|${normaliseTitle(f.title)}`);
+      if (dup) tracer.info("already-posted", { path: f.path, title: f.title });
+      return !dup;
+    });
+    repeated = before - raw.length;
+  }
   const { kept, dropped } = dedupeAndRank(raw, files, {
     ...DEFAULT_RANK,
     minConfidence: config.min_confidence ?? DEFAULT_RANK.minConfidence,
@@ -186,6 +203,7 @@ export async function reviewPullRequest(req: ReviewRequest): Promise<ReviewResul
     trace: tracer.steps,
     configError: "error" in loaded ? loaded.error : undefined,
     sandbox: req.sandbox.kind,
+    repeated,
     complete: mode === "baseline" || stopReason === "submitted" || stopReason === "budget" || raw.length > 0,
   };
 }

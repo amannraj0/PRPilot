@@ -127,6 +127,11 @@ export async function handle(req: Req): Promise<Res> {
       return json(200, summary, { "cache-control": "public, max-age=300" });
     }
 
+    if (p === "/api/metrics") {
+      if (!hasDatabase()) return { status: 200, headers: { "content-type": "text/plain; version=0.0.4" }, body: "# no database configured\n" };
+      return { status: 200, headers: { "content-type": "text/plain; version=0.0.4", "cache-control": "no-store" }, body: await store.metricsText() };
+    }
+
     if (p === "/api/memory") {
       if (!hasDatabase()) return json(200, { items: [] });
       return json(200, { items: await store.listMemory(req.query.get("repo") ?? undefined) });
