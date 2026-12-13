@@ -50,8 +50,9 @@
 |---|---|---|---|---|---|---|---|---|
 | Baseline (tests + 11 lint rules, no AI) | none | **47%** (14/30) | 81% | 7% | 93% | 0.03 | 0% | $0.0000 |
 | Single agent | gemini-2.5-flash | **83%** (25/30) | 94% | 71% | 96% | 0.03 | 0% | $0.0060 |
+| Planner + reviewers | gemini-2.5-flash | **87%** (26/30) | 100% | 71% | 90% | 0.08 | 33% | $0.0077 |
 
-<sub>Generated from [eval/results](eval/results) on 2026-12-12. Re-run with the Eval workflow or `npm run eval`.</sub>
+<sub>Generated from [eval/results](eval/results) on 2026-12-13. Re-run with the Eval workflow or `npm run eval`.</sub>
 <!-- results:end -->
 
 **How to read it:** about half the planted bugs break an existing test, and simply running the tests finds those. The other half pass every test (an authorization bypass, an unchecked token signature, a race on shared stock), and **only reading and reasoning finds them**. That column is where the agent earns its cost: **7% → 71%**.
