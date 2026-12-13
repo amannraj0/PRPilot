@@ -28,6 +28,24 @@
 <br/><sub>A real recorded run: the agent's steps tick by on the right, then its comment lands on the line with the bug.</sub>
 </div>
 
+### On real pull requests
+
+PR Pilot is installed on [**amannraj0/prpilot-demo**](https://github.com/amannraj0/prpilot-demo/pulls), a small checkout library. Four pull requests there were reviewed live by the App (Gemini 2.5 Flash):
+
+| Pull request | What was planted | PR Pilot's verdict | Time | Cost |
+|---|---|---|---:|---:|
+| [#1 Add `OrderStore.by_status`](https://github.com/amannraj0/prpilot-demo/pull/1) | SQL injection (f-string in a query); all tests still pass | 🔴 **High:** SQL injection, with a parameterised-query fix | 5.5 s | $0.0055 |
+| [#2 Normalise the coupon key](https://github.com/amannraj0/prpilot-demo/pull/2) | Usage recorded before validation | 🛑 **Critical:** found by running the tests (fail on the PR, pass on `main`) | 13.2 s | $0.0094 |
+| [#3 Add `Cart.set_qty`](https://github.com/amannraj0/prpilot-demo/pull/3) | Missing bounds check; all tests still pass | 🟠 **Medium:** quantity can exceed the limit or go negative | 5.9 s | $0.0056 |
+| [#4 Add `Catalog.by_category`](https://github.com/amannraj0/prpilot-demo/pull/4) | Nothing: a correct change with a test | ✅ **No issues found** (no false alarm) | 6.2 s | $0.0071 |
+
+<table>
+<tr>
+<td width="62%"><img src="docs/assets/pr-inline-comment.png" alt="PR Pilot's inline comment on PR #1: high-severity SQL injection with a suggested parameterised query"/><br/><sub><b>#1:</b> the comment lands on the exact line, with a one-click suggested fix.</sub></td>
+<td width="38%"><img src="docs/assets/pr-review-summary.png" alt="PR Pilot's review summary on PR #2: tests fail on the PR branch and pass on main"/><br/><sub><b>#2:</b> the summary shows the agent ran the tests on both branches.</sub></td>
+</tr>
+</table>
+
 ---
 
 ## 🧭 The 60-second version
@@ -56,6 +74,8 @@
 <!-- results:end -->
 
 **How to read it:** about half the planted bugs break an existing test, and simply running the tests finds those. The other half pass every test (an authorization bypass, an unchecked token signature, a race on shared stock), and **only reading and reasoning finds them**. That column is where the agent earns its cost: **7% → 71%**.
+
+**Single agent vs planner.** The planner splits each review into focused checks for separate reviewers. It caught one more bug (26 vs 25) and every test-detectable one, but it also raised more false alarms: it flagged 2 of the 6 correct PRs, and precision fell from 96% to 90%. It also cost about 30% more per PR and took longer. A false alarm costs developers trust, so the GitHub App runs the **single agent by default**; the planner is opt-in with `mode: planner` in `.prpilot.yml` or `@prpilot review planner`.
 
 <details>
 <summary><b>How the benchmark works</b> (click to expand)</summary>

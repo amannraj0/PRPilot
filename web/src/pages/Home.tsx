@@ -30,7 +30,8 @@ export function Home() {
   const ev = useEval();
   const demo = useApi<Review[]>("/api/demo-full");
   const runs = ev.data?.runs ?? [];
-  const agent = [...runs].filter((r) => r.mode !== "baseline").sort((a, b) => b.catchRate - a.catchRate)[0];
+  // feature the reviewer the GitHub App runs by default; fall back to the best AI run
+  const agent = runs.find((r) => r.mode === "single") ?? [...runs].filter((r) => r.mode !== "baseline").sort((a, b) => b.catchRate - a.catchRate)[0];
   const base = runs.find((r) => r.mode === "baseline");
   const hero = demo.data ? pickHero(demo.data) : undefined;
 
@@ -117,7 +118,7 @@ function Numbers({ agent, base }: { agent: EvalRun; base: EvalRun }) {
   const items = [
     { v: agent.catchRate * 100, f: (n: number) => `${Math.round(n)}%`, label: "of planted bugs caught", note: `${base.caught}/${base.bugCases} for tests + lint alone` },
     { v: agent.precision * 100, f: (n: number) => `${Math.round(n)}%`, label: "of comments were real bugs", note: "precision" },
-    { v: agent.cleanAlarmRate * 100, f: (n: number) => `${Math.round(n)}%`, label: "of correct PRs flagged", note: "no false alarms on clean PRs" },
+    { v: agent.cleanAlarmRate * 100, f: (n: number) => `${Math.round(n)}%`, label: "of correct PRs flagged", note: agent.cleanAlarmRate === 0 ? "no false alarms on clean PRs" : `${Math.round(agent.cleanAlarmRate * agent.cleanCases)} of ${agent.cleanCases} clean PRs` },
     { v: agent.meanCostUsd * 1000, f: (n: number) => `$${(n / 1000).toFixed(3)}`, label: "average cost per review", note: `${agent.meanSteps} model steps on average` },
   ];
   return (
